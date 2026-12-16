@@ -4,7 +4,7 @@
 
 [![YOLOv26](https://img.shields.io/badge/YOLOv26-ultralytics-red)](https://docs.ultralytics.com/) [![RF--DETR](https://img.shields.io/badge/RF--DETR-Roboflow-6C47FF)](https://github.com/roboflow/rf-detr) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/MariaCarolinass/urban-disaster-monitor/blob/main/LICENSE.txt)
 
-[Dataset](./dataset) | [Modelos](./models) | [Notebooks](./notebooks/README.md) | [Kaggle](https://www.kaggle.com/datasets/mariacsoares/urban-disaster-object-detection-dataset/data) | [Roboflow](https://universe.roboflow.com/ufrnprojects-xlut9/urban-disaster-monitor) | [App](https://huggingface.co/spaces/carolinasoares/urban-disaster-monitor-v2)
+[Demonstração interativa](https://huggingface.co/spaces/carolinasoares/urban-disaster-monitor-v2) | [TCC na UFRN](https://repositorio.ufrn.br/items/a342e355-b662-4e1c-92dd-4b35ad4742d2) | [Dataset](./dataset) | [Modelos](./models) | [Notebooks](./notebooks/README.md)
 
 Português | [English](./README.md)
 
@@ -12,7 +12,9 @@ Português | [English](./README.md)
 
 # Urban Disaster Monitor
 
-Detecção de civis, socorristas e animais em imagens e vídeos de inundações com YOLOv26 e RF-DETR.
+Código, dados, resultados e demonstração do TCC de Maria Carolina de Sousa Soares na UFRN (2026), orientado pelo Prof. Dr. Helton Maia Peixoto. O estudo compara dez variantes de YOLO11, YOLO26 e RF-DETR para detectar civis, socorristas e animais em imagens de inundações urbanas e rurais.
+
+**3.240 imagens** após aumento de dados no treino. O **RF-DETR Medium** obteve o maior mAP@0.5 de validação (**0,9501**), e o **YOLO26n** teve a menor latência média entre os seis modelos cronometrados na Tesla T4 (**10,52 ms por imagem**). [Métricas e protocolo](#métricas-e-resultados)
 
 <div align="center">
 
@@ -73,7 +75,7 @@ Consulte o [guia dos notebooks](./notebooks/README.md) para configurar o ambient
   - [YOLOv11 e YOLOv26](#yolov11-e-yolov26)
   - [RF-DETR e YOLOv26m](#rf-detr-e-yolov26m)
   - [YOLOv26m customizado vs. COCO no conjunto de teste](#yolov26m-customizado-vs-coco-no-conjunto-de-teste)
-  - [Tempo de treinamento e inferência em CPU](#tempo-de-treinamento-e-inferência-em-cpu)
+  - [Tempos de treinamento e inferência](#tempos-de-treinamento-e-inferência)
   - [Exemplos de detecção e vídeo de resgate](#exemplos-de-detecção-e-vídeo-de-resgate)
 - [Conclusões e limitações](#conclusões-e-limitações)
   - [Trabalhos futuros](#trabalhos-futuros)
@@ -83,6 +85,7 @@ Consulte o [guia dos notebooks](./notebooks/README.md) para configurar o ambient
   - [Tecnologias](#tecnologias)
   - [Executar localmente](#executar-localmente)
 - [Equipe](#equipe)
+- [Como citar](#como-citar)
 - [Licença](#licença)
 - [Referências Bibliográficas](#referências-bibliográficas)
 
@@ -105,7 +108,7 @@ O projeto teve início durante a disciplina de Visão Computacional ministrada p
 
 ## Dataset
 
-O conjunto reúne imagens reais e sintéticas de inundações urbanas e rurais. As **1.903 imagens originais** foram divididas em 1.337 para treino, 383 para validação e 183 para teste. Cada imagem de treino ganhou uma versão modificada, chegando a **3.240 imagens** no total. As partições de validação e teste conservam suas imagens originais.
+O conjunto original reúne **1.071 imagens reais** e **832 sintéticas** de inundações urbanas e rurais. As 1.903 imagens foram divididas em 1.337 para treino, 383 para validação e 183 para teste. Cada imagem de treino ganhou uma versão modificada, chegando a 2.674 imagens de treino e **3.240 no total**. [Dataset no Kaggle](https://www.kaggle.com/datasets/mariacsoares/urban-disaster-object-detection-dataset/data)
 
 ### Pré-processamento e aumento de dados
 
@@ -207,8 +210,8 @@ As anotações foram realizadas na plataforma **Roboflow**. As duas famílias de
 
 O projeto compara duas abordagens complementares de detecção de objetos:
 
-- **YOLOv26** (Ultralytics): detector de estágio único. Foram treinadas as variantes YOLOv26n (nano), YOLOv26s (small), YOLOv26m (medium) e YOLOv26l (large).
-- **RF-DETR** (Roboflow): detector baseado em Transformer. Foram treinadas as variantes RF-DETR Nano e RF-DETR Medium, ambas com as mesmas classes do dataset.
+- **YOLO11 e YOLO26** (Ultralytics), detectores de estágio único. Foram treinadas as variantes Nano, Small, Medium e Large de cada geração.
+- **RF-DETR** (Roboflow), detector baseado em Transformer. Foram treinadas as variantes Nano e Medium.
 
 O app Gradio usa seis checkpoints dos treinamentos no Kaggle. Ele confere o SHA-256 das cópias locais e baixa do Kaggle a versão registrada quando necessário.
 
@@ -245,7 +248,7 @@ model.train(
 
 ## Métricas e resultados
 
-As principais comparações entre modelos usam o **conjunto de validação com seis classes**. Para cada treino, as métricas vêm da época com o maior mAP@0.5 de validação registrado. A comparação com o COCO usa o conjunto de teste e um protocolo separado de cinco classes.
+As comparações principais usam o **conjunto de validação com seis classes**. Cada linha das tabelas de validação usa a época com maior mAP@0.5 no histórico. As medições de latência e as inferências posteriores usam checkpoints selecionados pelo mAP@0.5:0.95 de validação. A comparação com o COCO foi feita no conjunto de teste com cinco classes. [Épocas do histórico e dos checkpoints](./models/comparisons/checkpoint-epochs.json)
 
 - [Resultados dos modelos](./models/comparisons/)
 - [Pacote de avaliação e comandos de reprodução](./src/evaluation/README.md)
@@ -266,9 +269,9 @@ O YOLOv26 registrou maior mAP@0.5 de validação nos quatro portes. Entre os mod
 <img src="static/images/evaluation/yolo11-vs-yolo26-validation-map50.png" alt="Maior mAP de validação em IoU 0,5 por variante do YOLOv11 e do YOLOv26" width="760"/>
 </div>
 
-[Resultados do YOLOv26 por variante](./static/images/evaluation/yolo26-validation-map50.png) · [Curvas de validação do YOLOv11](./static/images/evaluation/yolo11-validation-curves.png) · [Curvas de validação do YOLOv26](./static/images/evaluation/yolo26-validation-curves.png)
+[mAP@0.5 por variante do YOLO11](./static/images/evaluation/yolo11-validation-map50.png) · [mAP@0.5 por variante do YOLO26](./static/images/evaluation/yolo26-validation-map50.png) · [Curvas de validação do YOLO11](./static/images/evaluation/yolo11-validation-curves.png) · [Curvas de validação do YOLO26](./static/images/evaluation/yolo26-validation-curves.png)
 
-O gráfico por classe vem da avaliação dos pesos selecionados nas 383 imagens de validação.
+Os gráficos por classe vêm da validação final dos pesos `best.pt` nas 383 imagens. [AP@0.5 por classe no YOLO11](./static/images/evaluation/yolo11-validation-ap50-by-class.png)
 
 <div align="center">
 <img src="static/images/evaluation/yolo26-validation-ap50-by-class.png" alt="AP de validação em IoU 0,5 por classe e variante do YOLOv26" width="850"/>
@@ -294,52 +297,63 @@ O RF-DETR Medium registrou o maior mAP@0.5 de validação dos experimentos. As f
 
 ### YOLOv26m customizado vs. COCO no conjunto de teste
 
-Os dois modelos foram avaliados no Kaggle nas mesmas **183 imagens e 702 anotações**. As cinco categorias comuns foram `person`, `cat`, `dog`, `horse` e `cow`. As anotações e predições de civis e socorristas foram agrupadas em `person` antes da supressão de não máximos compartilhada. Precisão e recall usam agregação micro, confiança de 0,25 e IoU de correspondência de 0,50.
+Os dois conjuntos de pesos foram avaliados em uma GPU Tesla T4 no Kaggle nas mesmas **183 imagens e 702 anotações**. As categorias comuns foram `person`, `cat`, `dog`, `horse` e `cow`. Civis e socorristas foram agrupados em `person`. A supressão de não máximos seguiu o mesmo procedimento para ambos. A precisão e o recall micro foram medidos com confiança mínima de 0,25 e IoU de correspondência de 0,50.
 
 | Métrica | YOLOv26m customizado | YOLOv26m pré-treinado no COCO |
 | --- | ---: | ---: |
-| Precisão micro | 0,731 | **0,765** |
-| Recall micro | **0,759** | 0,718 |
-| mAP@0.5 | **0,814** | 0,791 |
-| mAP@0.5:0.95 | **0,447** | 0,413 |
+| Precisão micro | 0,7311 | **0,7648** |
+| Recall micro | **0,7593** | 0,7179 |
+| mAP@0.5 | **0,8145** | 0,7912 |
+| mAP@0.5:0.95 | **0,4468** | 0,4129 |
 
 <div align="center">
 <img src="static/images/evaluation/coco-vs-custom-yolo26m-test.png" alt="Comparação em teste de cinco classes entre YOLOv26m customizado e pré-treinado no COCO" width="820"/>
 </div>
 
-Os resultados descrevem a detecção de pessoas e animais no protocolo comum. Uma revisão posterior encontrou no treino cópias de pelo menos **14 das 183 imagens de teste** e **33 das 383 de validação**. Essa sobreposição pode elevar as métricas e favorecer o modelo customizado. [Resultados completos no teste](./models/comparisons/coco-vs-custom-yolo26m-common-test.json)
+Com os pesos customizados, o número de objetos anotados sem detecção caiu de 198 para 169 e os falsos positivos subiram de 155 para 196. As contagens reúnem pessoas e animais. A sobreposição entre partições pode favorecer os pesos customizados. [Relatório do teste em GPU](./models/comparisons/coco-vs-custom-yolo26m-common-test-gpu.json)
 
-### Tempo de treinamento e inferência em CPU
+### Tempos de treinamento e inferência
 
-Os treinos do YOLOv26 levaram **56,9–104,1 minutos**. O RF-DETR Nano e o Medium levaram **112,6 e 198,7 minutos**, respectivamente. O benchmark em CPU no Kaggle usou 10 imagens de validação e três repetições por modelo após aquecimento. O YOLO26n teve a menor média, de **104,7 ms/imagem**, e o RF-DETR Medium registrou **773,1 ms/imagem**. A medição abrange pré-processamento, execução do modelo e pós-processamento. [Execução no Kaggle](https://www.kaggle.com/code/mariacsoares/udm-inference-on-cpu/versions/2)
+Os treinos em Tesla T4 levaram **39,6–97,1 min** para YOLO11, **56,9–104,1 min** para YOLO26 e **112,6 min** e **198,7 min** para RF-DETR Nano e Medium, respectivamente.
+
+O ensaio do TCC mediu 30 chamadas por modelo (10 imagens de validação, três repetições) após aquecimento, em FP32 e com sincronização da GPU. A latência inclui pré-processamento, execução da rede e pós-processamento.
+
+| Modelo | Entrada (px) | Média (ms/imagem) | P95 (ms/imagem) |
+| --- | ---: | ---: | ---: |
+| YOLO26n | 640 | **10,52** | **12,26** |
+| YOLO26s | 640 | 14,85 | 16,38 |
+| YOLO26m | 640 | 33,75 | 35,71 |
+| YOLO26l | 640 | 43,30 | 44,68 |
+| RF-DETR Nano | 384 | 20,17 | 22,14 |
+| RF-DETR Medium | 576 | 38,19 | 48,80 |
 
 <div align="center">
-<img src="static/images/evaluation/cpu-inference-latency.png" alt="Latência média de inferência em CPU das variantes YOLOv26 e RF-DETR" width="820"/>
+<img src="static/images/evaluation/gpu-inference-latency.png" alt="Latência média de inferência em Tesla T4 para seis variantes de YOLO26 e RF-DETR" width="820"/>
 </div>
 
-[Gráfico de duração do treino do YOLOv26](./static/images/evaluation/yolo26-training-duration.png) · [Amostras do benchmark em CPU](./models/comparisons/model-inference-times.json)
+[Medições em GPU no TCC](./models/comparisons/model-inference-times-gpu.json) · [Comparação complementar entre CPU e GPU](./models/comparisons/cpu-vs-gpu-inference.json) · [Tempos de treinamento do YOLO26](./static/images/evaluation/yolo26-training-duration.png)
 
 ### Exemplos de detecção e vídeo de resgate
 
-Os mosaicos mostram as quatro imagens de validação da versão apresentada à banca. No Kaggle, com entrada de 576 pixels e limiar de 0,60, o RF-DETR Medium detectou os 13 objetos anotados nas quatro fotos, sem caixas adicionais. A conferência exigiu classe correta e IoU de pelo menos 0,50.
+Nas mesmas quatro imagens de validação, o **RF-DETR Medium detectou 13 de 13 objetos** e o **YOLO26m detectou 5 de 13** em Tesla T4. A confiança mínima foi de 0,60. Cada correspondência exigiu classe correta e IoU de pelo menos 0,50. A contagem se refere às quatro cenas selecionadas. [Imagens originais](./static/images/qualitative/validation-image-mosaic.png) · [Relatório RF-DETR](./models/comparisons/qualitative-mosaic-gpu.json) · [Relatório YOLO26m](./models/comparisons/qualitative-mosaic-yolo26m-gpu.json)
 
 <div align="center">
-<img src="static/images/qualitative/validation-image-mosaic.png" alt="Quatro imagens originais do conjunto de validação" width="410"/>
-<img src="static/images/qualitative/validation-detection-mosaic.png" alt="As mesmas imagens de validação com predições do RF-DETR Medium" width="410"/>
+<img src="static/images/qualitative/validation-detection-mosaic.png" alt="Mosaico de validação com predições do RF-DETR Medium" width="410"/>
+<img src="static/images/qualitative/validation-detection-mosaic-yolo26m.png" alt="O mesmo mosaico de validação com predições do YOLO26m" width="410"/>
 </div>
 
-O YOLOv26m processou a foto externa e o vídeo de resgate em CPU no Kaggle com confiança de 0,25. Houve detecções em **326 de 384 quadros** na primeira passagem. A contagem indica a frequência com que o detector produziu caixas.
+O YOLO26m processou a foto externa e o vídeo de resgate na Tesla T4 com confiança mínima de 0,25. Produziu caixas em **326 de 384 quadros** na primeira passagem. A predição levou em média **29,00 ms por quadro** nas três passagens, com decodificação, desenho das caixas e gravação fora da medição. A análise é qualitativa porque os materiais externos carecem de anotações de referência.
 
 <div align="center">
 <img src="static/images/qualitative/rescue-video-frame-240.png" alt="Bote de resgate na área inundada com detecções do YOLOv26m" width="320"/>
 <img src="static/images/qualitative/rescue-video-frame-336.png" alt="Bote de resgate próximo da margem com detecções do YOLOv26m" width="320"/>
 </div>
 
-[Imagem externa original](./static/images/qualitative/external-disaster.jpg) · [Imagem externa com detecções](./static/images/qualitative/external-image-detections.png) · [Vídeo original do Corpo de Bombeiros Militar de Santa Catarina](https://www.youtube.com/shorts/6PuaEPbOhJU) · [Medições de inferência externa](./models/comparisons/external-inference.json) · [Créditos das imagens](./static/images/README.md)
+[Imagem externa original](./static/images/qualitative/external-disaster.jpg) · [Imagem com detecções](./static/images/qualitative/external-image-detections.png) · [Vídeo fonte do CBMSC](https://www.youtube.com/shorts/6PuaEPbOhJU) · [Medições de inferência externa em GPU](./models/comparisons/external-inference-gpu.json) · [Créditos das imagens](./static/images/README.md)
 
 ## Conclusões e limitações
 
-O RF-DETR Medium registrou o maior mAP@0.5 de validação, e o YOLOv26n teve o menor tempo médio de predição no benchmark em CPU no Kaggle. A mesma validação foi usada para selecionar épocas e comparar as famílias. A presença de imagens repetidas entre partições, a mistura de imagens reais e sintéticas e a ausência de treinos repetidos limitam a generalização dos resultados.
+Nas condições do TCC, o RF-DETR Medium se destacou pelo mAP de validação, e o YOLO26n, pela latência na Tesla T4. Uma inspeção encontrou no treino cópias visuais de pelo menos **14 das 183 imagens de teste** e **33 das 383 de validação**. Essa sobreposição, a presença de imagens sintéticas na avaliação e um único treinamento por variante limitam as conclusões sobre o desempenho em inundações reais. A distinção entre civis e socorristas usa indícios visuais da função.
 
 ### Trabalhos futuros
 
@@ -414,6 +428,12 @@ Para executar os experimentos, instale também as dependências descritas no [gu
 | [![](https://github.com/jagaldino.png?size=80)](https://github.com/jagaldino) | [![](https://github.com/MariaCarolinass.png?size=80)](https://github.com/MariaCarolinass) |
 | :---------------------------------------------------------------------------: | :-----------------------------------------------------------------------------: |
 |                           **João Galdino**                           |                             **Carolina Soares**                | 
+
+## Como citar
+
+SOARES, Maria Carolina de Sousa. **Detecção de civis, socorristas e animais em imagens de desastres utilizando visão computacional**. Trabalho de Conclusão de Curso em Ciências e Tecnologia, Universidade Federal do Rio Grande do Norte, Natal, 2026. [Registro institucional](https://repositorio.ufrn.br/items/a342e355-b662-4e1c-92dd-4b35ad4742d2)
+
+Para citar o software, consulte o arquivo [CITATION.cff](./CITATION.cff).
 
 ## Licença
 
