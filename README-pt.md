@@ -433,6 +433,8 @@ Para executar os experimentos, instale também as dependências descritas no [gu
 
 SOARES, Maria Carolina de Sousa. **Detecção de civis, socorristas e animais em imagens de desastres utilizando visão computacional**. Trabalho de Conclusão de Curso em Ciências e Tecnologia, Universidade Federal do Rio Grande do Norte, Natal, 2026. [Registro institucional](https://repositorio.ufrn.br/items/a342e355-b662-4e1c-92dd-4b35ad4742d2)
 
+Os arquivos LaTeX, as figuras e as instruções de compilação estão no [repositório de fontes do TCC](https://github.com/MariaCarolinass/deteccao-visual-em-desastres-tcc).
+
 Para citar o software, consulte o arquivo [CITATION.cff](./CITATION.cff).
 
 ## Licença
