@@ -6,9 +6,6 @@ The resulting JSON is an auditable cache of the exact values plotted.
 
 import hashlib
 import json
-import subprocess
-import tempfile
-from pathlib import Path
 
 import numpy as np
 from ultralytics import YOLO, __version__ as ultralytics_version
@@ -25,47 +22,42 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def run():
-    models = json.loads(OUTPUT.read_text()).get("models", {}) if OUTPUT.exists() else {}
-    with tempfile.TemporaryDirectory(prefix="udm-yolo11-") as temp:
-        temp = Path(temp)
-        checkpoints = {}
+def run(device="cpu"):
+    protocol = f"Ultralytics val, split=val, imgsz=640, batch=8, device={device}"
+    previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+    models = {}
+    data = ROOT / "dataset/data.yaml"
+    for family in ("11", "26"):
         for variant in "nsml":
-            weights = temp / f"yolo11{variant}.pt"
-            with weights.open("wb") as target:
-                subprocess.run(["git", "show", f"yolo11-v1.0.0:models/yolov11{variant}/weights/best.pt"],
-                               cwd=ROOT, stdout=target, check=True)
-            checkpoints[f"yolo11{variant}"] = (weights, ROOT / "dataset/data.yaml", None)
-            checkpoints[f"yolo26{variant}"] = (ROOT / f"models/yolov26{variant}/weights/best.pt", ROOT / "dataset/data.yaml", None)
-        checkpoints["custom_yolo26m"] = (ROOT / "models/yolov26m/weights/best.pt", ROOT / "dataset/data.yaml", None)
-        checkpoints["coco_pretrained"] = (ROOT / "notebooks/generated/weights/yolo26m.pt",
-                                           ROOT / "notebooks/generated/dataset_filtered/data_filtered.yaml",
-                                           [0, 15, 16, 17, 19])
-        for name, (weights, data, classes) in checkpoints.items():
-            if name in models:
+            name = f"yolo{family}{variant}"
+            weights = ROOT / f"models/yolov{family}{variant}/weights/best.pt"
+            digest = sha256(weights)
+            cached = previous.get("models", {}).get(name, {})
+            if (cached.get("checkpoint_sha256") == digest
+                    and previous.get("protocol") == protocol
+                    and previous.get("ultralytics_version") == ultralytics_version
+                    and "map50_95" in cached):
+                models[name] = cached
                 continue
-            kwargs = dict(data=str(data), split="val", imgsz=640, batch=16, workers=0,
-                          plots=False, verbose=False, device="cpu", project="/tmp/udm-validation-runs",
-                          name=name, exist_ok=True)
-            if classes is not None:
-                kwargs["classes"] = classes
-            box = YOLO(str(weights)).val(**kwargs).box
+            box = YOLO(str(weights)).val(
+                data=str(data), split="val", imgsz=640, batch=8, workers=0,
+                plots=False, verbose=False, device=device, project="/tmp/udm-validation-runs",
+                name=name, exist_ok=True,
+            ).box
             models[name] = {
                 "precision": float(box.mp), "recall": float(box.mr),
                 "map50": float(box.map50), "map50_95": float(box.map),
                 "classes": np.asarray(box.ap_class_index, dtype=int).tolist(),
                 "ap50": np.asarray(box.all_ap)[:, 0].tolist(),
-                "weights": (f"yolo11-v1.0.0:models/yolov11{name[-1]}/weights/best.pt"
-                            if name.startswith("yolo11") else str(weights.relative_to(ROOT))),
-                "data": str(data.relative_to(ROOT)),
-                "checkpoint_sha256": sha256(weights),
+                "weights": str(weights.relative_to(ROOT)), "data": str(data.relative_to(ROOT)),
+                "checkpoint_sha256": digest,
             }
-            payload = {"protocol": "Ultralytics val, split=val, imgsz=640, batch=16, CPU",
-                       "ultralytics_version": ultralytics_version, "dataset_images": 383,
-                       "class_order": ["cat", "civilian", "cow", "dog", "horse", "rescuer"],
-                       "coco_class_ids": [0, 15, 16, 17, 19], "models": models}
-            OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
             print(name, models[name]["map50"], flush=True)
+    payload = {"protocol": protocol,
+               "ultralytics_version": ultralytics_version, "dataset_images": 383,
+               "class_order": ["cat", "civilian", "cow", "dog", "horse", "rescuer"],
+               "models": models}
+    OUTPUT.write_text(json.dumps(payload, indent=2) + "\n")
 
 
 if __name__ == "__main__":

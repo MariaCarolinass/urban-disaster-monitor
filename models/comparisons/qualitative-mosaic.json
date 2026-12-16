@@ -1,38 +1,27 @@
 {
-  "model": "models/yolov26m/weights/best.pt",
-  "model_sha256": "a60353bf39390e5f300a369320799dbe59696346cdc69cd5661866e225166854",
+  "model": "notebooks/generated/weights/rfdetrmedium.pth",
+  "model_sha256": "8c9eb5261e76cfd28665a343f5f7876ecc9e7142c967b7fcd6c3fd71a5648699",
   "split": "valid",
-  "seed": 14170893132125166831,
-  "sample_count": 12,
+  "seed": null,
+  "sample_count": 4,
   "preview_paths": [
-    "dataset/valid/images/b6a5af0b96ffcc2b928a10703285ca36_jpg.rf.2ef6adb3c5321b278d1815695e71db6e.jpg",
-    "dataset/valid/images/320_jpg.rf.ebecc3edd07ff8f46cd72372acfb4312.jpg",
-    "dataset/valid/images/dog-flood-preparedness-1_jpg.rf.5f71c257b72944a500940606c3253c50.jpg",
-    "dataset/valid/images/AAA1342_jpg.rf.e775ab85daf2470a321acd576a20556e.jpg",
-    "dataset/valid/images/1015_jpg.rf.a4250654e0a28ee00d40371659e62672.jpg",
-    "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg",
-    "dataset/valid/images/AAA960_jpg.rf.b9ffd8b412c44e2ba9488f9cc66118d4.jpg",
-    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg",
-    "dataset/valid/images/224_jpg.rf.d1de8a46523dfd047a903d4b975df585.jpg",
-    "dataset/valid/images/images118_jpg.rf.5705559894b0ae3afec8f1aff0bb344c.jpg",
-    "dataset/valid/images/230714-india-flooding-mb-0831-d3a66d_jpg.rf.3e607c4f8f121834224f95ab0d44ddd6.jpg",
-    "dataset/valid/images/596_jpg.rf.9a5cb912913a32cb8e7f9f7ec5e67fb3.jpg"
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+    "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
   ],
   "sampled_paths": [
-    "dataset/valid/images/b6a5af0b96ffcc2b928a10703285ca36_jpg.rf.2ef6adb3c5321b278d1815695e71db6e.jpg",
-    "dataset/valid/images/320_jpg.rf.ebecc3edd07ff8f46cd72372acfb4312.jpg",
-    "dataset/valid/images/dog-flood-preparedness-1_jpg.rf.5f71c257b72944a500940606c3253c50.jpg",
-    "dataset/valid/images/AAA1342_jpg.rf.e775ab85daf2470a321acd576a20556e.jpg",
-    "dataset/valid/images/1015_jpg.rf.a4250654e0a28ee00d40371659e62672.jpg",
-    "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg",
-    "dataset/valid/images/AAA960_jpg.rf.b9ffd8b412c44e2ba9488f9cc66118d4.jpg",
-    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg",
-    "dataset/valid/images/224_jpg.rf.d1de8a46523dfd047a903d4b975df585.jpg",
-    "dataset/valid/images/images118_jpg.rf.5705559894b0ae3afec8f1aff0bb344c.jpg",
-    "dataset/valid/images/230714-india-flooding-mb-0831-d3a66d_jpg.rf.3e607c4f8f121834224f95ab0d44ddd6.jpg",
-    "dataset/valid/images/596_jpg.rf.9a5cb912913a32cb8e7f9f7ec5e67fb3.jpg"
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+    "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
   ],
-  "chosen_indices": [],
+  "chosen_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
   "selection_cycle": 1,
   "selection_history": [
     "dataset/valid/images/imagem_002_1332_png.rf.d4003ca968cbd3a340ec952753cb2a96.jpg",
@@ -62,7 +51,12 @@
     "dataset/valid/images/1015_jpg.rf.a4250654e0a28ee00d40371659e62672.jpg",
     "dataset/valid/images/dog-flood-preparedness-1_jpg.rf.5f71c257b72944a500940606c3253c50.jpg",
     "dataset/valid/images/224_jpg.rf.d1de8a46523dfd047a903d4b975df585.jpg",
-    "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg"
+    "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg",
+    "dataset/valid/images/images219_jpg.rf.3ab03b31315d48ef2e81bb1a8967565f.jpg",
+    "dataset/valid/images/1164_jpg.rf.b09f67477353ee1a9e143b987d445a45.jpg",
+    "dataset/valid/images/animal-rescuers-savings-dogs-flood_jpg.rf.13a6dff94cccb47b279df58f29fd0b77.jpg",
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
   ],
   "excluded_images": [
     "imagem_012_1_png.rf.27667da9c4e2bee08cb848315fb4a1d2.jpg"
@@ -74,104 +68,231 @@
     "image_",
     "20250924_"
   ],
-  "mosaic_confidence_threshold": 0.7,
+  "mosaic_confidence_threshold": 0.6,
   "external_video_confidence_threshold": 0.25,
-  "selection": "four illustrative candidates with high-confidence detections agreeing with dataset labels at IoU >= 0.45; diversity prioritized",
+  "selection": "the four images from the thesis defense mosaic in their original order",
   "selected": [
     {
-      "path": "dataset/valid/images/1015_jpg.rf.a4250654e0a28ee00d40371659e62672.jpg",
-      "image_sha256": "1a99c63f39d62c0ecc4094b1c9009c3f369e35fdc0ae0b32e600ccaaaba69d26",
-      "detections": [
-        {
-          "class": "rescuer",
-          "confidence": 0.8438,
-          "bbox_xyxy": [
-            348.4,
-            215.7,
-            483.7,
-            466.9
-          ],
-          "annotation_iou": 0.795
-        },
-        {
-          "class": "rescuer",
-          "confidence": 0.8008,
-          "bbox_xyxy": [
-            237.2,
-            237.4,
-            336.5,
-            443.4
-          ],
-          "annotation_iou": 0.865
-        }
-      ],
+      "path": "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+      "image_sha256": "b0c8db72841a88212d0256b5d7e194aec93b57a6da6e4b6c3c45b52786c6cd94",
+      "annotation_count": 2,
+      "matched_annotation_count": 2,
       "matched_classes": [
-        "rescuer"
+        "civilian",
+        "dog"
       ],
-      "score": 0.8938
-    },
-    {
-      "path": "dataset/valid/images/dog-flood-preparedness-1_jpg.rf.5f71c257b72944a500940606c3253c50.jpg",
-      "image_sha256": "e91c9661b7f6cbf8823a502b6edb9a5b2e42864515f5f88035514e09377c486d",
       "detections": [
         {
           "class": "dog",
-          "confidence": 0.8424,
+          "confidence": 0.8489450216293335,
           "bbox_xyxy": [
-            124.8,
-            241.7,
-            336.2,
-            499.5
+            365.96002197265625,
+            381.6894226074219,
+            471.43341064453125,
+            622.8789672851562
           ],
-          "annotation_iou": 0.808
-        }
-      ],
-      "matched_classes": [
-        "dog"
-      ],
-      "score": 0.8674
-    },
-    {
-      "path": "dataset/valid/images/224_jpg.rf.d1de8a46523dfd047a903d4b975df585.jpg",
-      "image_sha256": "d978bb04df8fc8da5bd1faa67ba5464b7bfb6248c8f2113e4db4799de5c820c6",
-      "detections": [
+          "annotation_iou": 0.886
+        },
         {
           "class": "civilian",
-          "confidence": 0.7958,
+          "confidence": 0.8446966409683228,
           "bbox_xyxy": [
-            147.5,
-            174.6,
-            308.4,
-            640.0
+            176.8751220703125,
+            3.7521743774414062,
+            346.07830810546875,
+            586.433349609375
           ],
-          "annotation_iou": 0.679
+          "annotation_iou": 0.892
         }
-      ],
+      ]
+    },
+    {
+      "path": "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+      "image_sha256": "2fa1f83d4f0af42c719f96224c60b2036ba0bfe0739349f6d309769eec3bf167",
+      "annotation_count": 2,
+      "matched_annotation_count": 2,
       "matched_classes": [
         "civilian"
       ],
-      "score": 0.8208
-    },
-    {
-      "path": "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg",
-      "image_sha256": "b895979515a8284361b164a3b6412aa12d5fbf2f4346bc07c76796dad23b6a29",
       "detections": [
         {
           "class": "civilian",
-          "confidence": 0.754,
+          "confidence": 0.8720308542251587,
           "bbox_xyxy": [
-            248.3,
-            262.2,
-            329.3,
-            518.4
+            179.3856964111328,
+            284.1252136230469,
+            313.50811767578125,
+            574.1409912109375
           ],
-          "annotation_iou": 0.698
+          "annotation_iou": 0.762
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.8670564293861389,
+          "bbox_xyxy": [
+            271.0598449707031,
+            1.7162132263183594,
+            459.98480224609375,
+            579.1541748046875
+          ],
+          "annotation_iou": 0.886
         }
-      ],
+      ]
+    },
+    {
+      "path": "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+      "image_sha256": "308ae38dc5779fe0f636c24ef9168f57b68f80fc18dc44f936e1ebf44edafdcd",
+      "annotation_count": 4,
+      "matched_annotation_count": 4,
       "matched_classes": [
-        "civilian"
+        "civilian",
+        "rescuer"
       ],
-      "score": 0.779
+      "detections": [
+        {
+          "class": "rescuer",
+          "confidence": 0.8733986616134644,
+          "bbox_xyxy": [
+            36.18896484375,
+            201.28770446777344,
+            257.9493103027344,
+            504.32244873046875
+          ],
+          "annotation_iou": 0.911
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8554948568344116,
+          "bbox_xyxy": [
+            360.1717529296875,
+            183.66122436523438,
+            564.314697265625,
+            483.88995361328125
+          ],
+          "annotation_iou": 0.938
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.7213671207427979,
+          "bbox_xyxy": [
+            385.2621154785156,
+            88.21159362792969,
+            408.1798095703125,
+            145.73489379882812
+          ],
+          "annotation_iou": 0.836
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.620410144329071,
+          "bbox_xyxy": [
+            243.87855529785156,
+            102.09224700927734,
+            262.9353332519531,
+            149.37954711914062
+          ],
+          "annotation_iou": 0.807
+        }
+      ]
+    },
+    {
+      "path": "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg",
+      "image_sha256": "4bb9208f193f5ce2a4938aa576a4554a27463649da4208f3acd7eeef04d2ca33",
+      "annotation_count": 5,
+      "matched_annotation_count": 5,
+      "matched_classes": [
+        "horse",
+        "rescuer"
+      ],
+      "detections": [
+        {
+          "class": "rescuer",
+          "confidence": 0.8983250856399536,
+          "bbox_xyxy": [
+            506.4422302246094,
+            149.492919921875,
+            639.11669921875,
+            347.8995056152344
+          ],
+          "annotation_iou": 0.827
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8769739866256714,
+          "bbox_xyxy": [
+            40.31843185424805,
+            168.04115295410156,
+            233.7545623779297,
+            399.7499084472656
+          ],
+          "annotation_iou": 0.782
+        },
+        {
+          "class": "horse",
+          "confidence": 0.858547031879425,
+          "bbox_xyxy": [
+            258.3689880371094,
+            131.27413940429688,
+            436.321044921875,
+            372.3984375
+          ],
+          "annotation_iou": 0.786
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8524292707443237,
+          "bbox_xyxy": [
+            406.7413330078125,
+            234.94097900390625,
+            552.8952026367188,
+            414.86431884765625
+          ],
+          "annotation_iou": 0.842
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8454139232635498,
+          "bbox_xyxy": [
+            0.1833510398864746,
+            151.39828491210938,
+            64.6925048828125,
+            355.3477783203125
+          ],
+          "annotation_iou": 0.831
+        }
+      ]
     }
-  ]
+  ],
+  "mosaic_model": "RF-DETR Medium",
+  "mosaic_library": "RF-DETR 1.11.2",
+  "mosaic_device": "cpu",
+  "mosaic_input_size": 576,
+  "external_video_model": "models/yolov26m/weights/best.pt",
+  "external_video_model_sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca",
+  "annotation_matching": {
+    "class_must_match": true,
+    "min_iou": 0.5,
+    "one_to_one": true,
+    "annotations": 13,
+    "matched_annotations": 13,
+    "unmatched_predictions": 0
+  },
+  "execution_environment": "Kaggle Notebooks",
+  "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-inference-on-cpu/versions/2",
+  "measured_at_utc": "2026-12-08T18:49:18.846914+00:00",
+  "device": "cpu",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware": "x86_64",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "torch_version": "2.11.0+cpu",
+  "rfdetr_version": "1.11.2",
+  "ultralytics_version": "8.4.183",
+  "torch_num_threads": 4
 }

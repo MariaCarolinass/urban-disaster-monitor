@@ -1,0 +1,558 @@
+{
+  "rfdetrmedium": {
+    "model": "rfdetr-medium",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-rfdetr-medium-37b86bdc3da7",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "dataset_dir": "/tmp/udm-h7_rbfj0/dataset",
+      "output_dir": "/kaggle/working/udm-rfdetr-medium-37b86bdc3da7",
+      "resolution": 576,
+      "batch_size": 4,
+      "grad_accum_steps": 4,
+      "num_workers": 2,
+      "device": "cuda:0",
+      "amp_dtype": "fp16",
+      "lr": 0.0001,
+      "early_stopping": false,
+      "run_test": false,
+      "best_model_metric": "map",
+      "eval_interval": 1,
+      "log_per_class_metrics": true,
+      "checkpoint_interval": 5,
+      "tensorboard": false
+    },
+    "training_seconds": 11923.88,
+    "checkpoint": "udm-rfdetr-medium-37b86bdc3da7/checkpoint_best_total.pth",
+    "checkpoint_sha256": "8c9eb5261e76cfd28665a343f5f7876ecc9e7142c967b7fcd6c3fd71a5648699",
+    "metrics": "udm-rfdetr-medium-37b86bdc3da7/metrics.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-rfdetr-medium-37b86bdc3da7/versions/1",
+    "repository_receipt": "models/rfdetrmedium/run.json"
+  },
+  "rfdetrnano": {
+    "model": "rfdetr-nano",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-rfdetr-nano-a9cedd5c67d6",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "dataset_dir": "/tmp/udm-90ydsk1r/dataset",
+      "output_dir": "/kaggle/working/udm-rfdetr-nano-a9cedd5c67d6",
+      "resolution": 384,
+      "batch_size": 4,
+      "grad_accum_steps": 4,
+      "num_workers": 2,
+      "device": "cuda:0",
+      "amp_dtype": "fp16",
+      "lr": 0.0001,
+      "early_stopping": false,
+      "run_test": false,
+      "best_model_metric": "map",
+      "eval_interval": 1,
+      "log_per_class_metrics": true,
+      "checkpoint_interval": 5,
+      "tensorboard": false
+    },
+    "training_seconds": 6754.86,
+    "checkpoint": "udm-rfdetr-nano-a9cedd5c67d6/checkpoint_best_total.pth",
+    "checkpoint_sha256": "0911d933edacee7020d18566e37f9e0575718c02e9f45ea8a784bdd9ddef56dd",
+    "metrics": "udm-rfdetr-nano-a9cedd5c67d6/metrics.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-rfdetr-nano-a9cedd5c67d6/versions/1",
+    "repository_receipt": "models/rfdetrnano/run.json"
+  },
+  "yolov11n": {
+    "model": "yolo11n",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo11n-c2a4faf4e0b4",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-svlu5vua/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo11n-c2a4faf4e0b4",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 2374.54,
+    "checkpoint": "udm-yolo11n-c2a4faf4e0b4/weights/best.pt",
+    "checkpoint_sha256": "3146b225d6242ca60e6a74cd14456d3d3b107c044f0c68aa37e5f054d1937eab",
+    "metrics": "udm-yolo11n-c2a4faf4e0b4/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo11l-yolo11n-be17cee7a8f4/versions/1",
+    "repository_receipt": "models/yolov11n/run.json"
+  },
+  "yolov11l": {
+    "model": "yolo11l",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo11l-e73102e9f5f1",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-18l3n387/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo11l-e73102e9f5f1",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 5826.56,
+    "checkpoint": "udm-yolo11l-e73102e9f5f1/weights/best.pt",
+    "checkpoint_sha256": "dc69a821b7769792d9cffd38e61aab195c7708e238ae11afc0f7c225e35d34b7",
+    "metrics": "udm-yolo11l-e73102e9f5f1/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo11l-yolo11n-be17cee7a8f4/versions/1",
+    "repository_receipt": "models/yolov11l/run.json"
+  },
+  "yolov11s": {
+    "model": "yolo11s",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo11s-3aef4cd16272",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-qaulnbp6/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo11s-3aef4cd16272",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 2579.46,
+    "checkpoint": "udm-yolo11s-3aef4cd16272/weights/best.pt",
+    "checkpoint_sha256": "d08773b18776f6ee83874256f261e329a347aca600c4f15e438daff2d9892899",
+    "metrics": "udm-yolo11s-3aef4cd16272/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo11m-yolo11s-5e973516f79a/versions/1",
+    "repository_receipt": "models/yolov11s/run.json"
+  },
+  "yolov11m": {
+    "model": "yolo11m",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo11m-871bce1a3f8a",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-m90c0su1/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo11m-871bce1a3f8a",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 4539.09,
+    "checkpoint": "udm-yolo11m-871bce1a3f8a/weights/best.pt",
+    "checkpoint_sha256": "805a4378b9bf60de3122bdd74f1900b92d96a5f30711a1359c1e16d8c3965f33",
+    "metrics": "udm-yolo11m-871bce1a3f8a/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo11m-yolo11s-5e973516f79a/versions/1",
+    "repository_receipt": "models/yolov11m/run.json"
+  },
+  "yolov26n": {
+    "model": "yolo26n",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo26n-7c304499f15c",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-nvy84u6t/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo26n-7c304499f15c",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 3415.19,
+    "checkpoint": "udm-yolo26n-7c304499f15c/weights/best.pt",
+    "checkpoint_sha256": "fd61a4d4f656acc5c38acf4babd766d445009010ef0405b2ffc9918b49572610",
+    "metrics": "udm-yolo26n-7c304499f15c/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo26l-yolo26n-9027fa8380d5/versions/1",
+    "repository_receipt": "models/yolov26n/run.json"
+  },
+  "yolov26l": {
+    "model": "yolo26l",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo26l-09112e074a79",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-3oods_w1/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo26l-09112e074a79",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 6244.35,
+    "checkpoint": "udm-yolo26l-09112e074a79/weights/best.pt",
+    "checkpoint_sha256": "48b33904d0204c7b4bd34f317113799baa82a9f703093ff96300802d97b468a9",
+    "metrics": "udm-yolo26l-09112e074a79/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo26l-yolo26n-9027fa8380d5/versions/1",
+    "repository_receipt": "models/yolov26l/run.json"
+  },
+  "yolov26m": {
+    "model": "yolo26m",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo26m-f1a87649a720",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-b9h3mecj/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo26m-f1a87649a720",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 5139.21,
+    "checkpoint": "udm-yolo26m-f1a87649a720/weights/best.pt",
+    "checkpoint_sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca",
+    "metrics": "udm-yolo26m-f1a87649a720/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo26m-yolo26s-373b4ffc8fc1/versions/1",
+    "repository_receipt": "models/yolov26m/run.json"
+  },
+  "yolov26s": {
+    "model": "yolo26s",
+    "epochs": 50,
+    "seed": 0,
+    "batch": 4,
+    "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+    "snapshot": {
+      "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+      "images": {
+        "train": 2674,
+        "valid": 383,
+        "test": 183
+      }
+    },
+    "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+    "run_name": "udm-yolo26s-0d178cad8528",
+    "status": "completed",
+    "runtime": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "torchvision": "0.26.0+cu130",
+        "ultralytics": "8.4.183",
+        "rfdetr": "1.11.2",
+        "pytorch-lightning": "2.6.6"
+      }
+    },
+    "parameters": {
+      "epochs": 50,
+      "seed": 0,
+      "warmup_epochs": 0,
+      "data": "/tmp/udm-90o_h0od/dataset/data.yaml",
+      "project": "/kaggle/working",
+      "name": "udm-yolo26s-0d178cad8528",
+      "imgsz": 640,
+      "batch": 4,
+      "nbs": 16,
+      "workers": 2,
+      "device": 0,
+      "amp": true,
+      "patience": 0,
+      "optimizer": "auto",
+      "val": true,
+      "save_period": 5
+    },
+    "training_seconds": 3510.84,
+    "checkpoint": "udm-yolo26s-0d178cad8528/weights/best.pt",
+    "checkpoint_sha256": "b1edcb9a5c2dfac6f3aafbedcb9b353db17742cbaac9ce74a98dd62c5dcd7c09",
+    "metrics": "udm-yolo26s-0d178cad8528/results.csv",
+    "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-yolo26m-yolo26s-373b4ffc8fc1/versions/1",
+    "repository_receipt": "models/yolov26s/run.json"
+  }
+}

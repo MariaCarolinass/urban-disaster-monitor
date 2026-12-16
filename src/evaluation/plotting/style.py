@@ -75,6 +75,22 @@ def finish(fig, project_root, name):
     return output_dir / f"{name}.pdf"
 
 
+def label_curve_ends(ax):
+    lines = sorted(ax.get_lines(), key=lambda line: line.get_ydata()[-1])
+    bottom, top = ax.get_ylim()
+    center = sum((line.get_ydata()[-1] - bottom) / (top - bottom) for line in lines) / len(lines)
+    for index, line in enumerate(lines):
+        label_height = center + (index - (len(lines) - 1) / 2) * 0.083
+        ax.annotate(
+            line.get_label(), xy=(line.get_xdata()[-1], line.get_ydata()[-1]),
+            xytext=(1.045, label_height), textcoords=ax.transAxes,
+            color=line.get_color(), fontsize=9.5, fontweight="bold",
+            ha="left", va="center", annotation_clip=False,
+            arrowprops={"arrowstyle": "-", "color": line.get_color(), "lw": 1,
+                        "shrinkA": 3, "shrinkB": 0},
+        )
+
+
 def publication_style() -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.labelsize": 10,
                          "axes.spines.top": True, "axes.spines.right": True,

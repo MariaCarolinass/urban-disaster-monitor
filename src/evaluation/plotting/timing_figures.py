@@ -1,6 +1,6 @@
 """Generate timing figures from recorded training and inference measurements."""
 
-import csv
+import argparse
 import json
 import statistics
 from pathlib import Path
@@ -10,20 +10,20 @@ import numpy as np
 from matplotlib.ticker import FuncFormatter
 
 from ..paths import FIGURES_DIR, ROOT
+from ..results import yolo_row
 from .style import COLORS, RF_COLORS, VARIANT_COLORS, decimal, figure, finish, integer, publication_style
 
 NAMES = {**{f"yolov26{v}": f"YOLO26{v}" for v in "nsml"},
          "rfdetrnano": "RF-DETR Nano", "rfdetrmedium": "RF-DETR Medium"}
 
 
-def generate(output_dir=None):
+def generate(output_dir=None, *, device="cpu"):
     output_dir = Path(output_dir) if output_dir is not None else FIGURES_DIR
-    saved = json.loads((ROOT / "models/comparisons/model-inference-times.json").read_text())
-    training = {}
-    for variant in "nsml":
-        rows = list(csv.DictReader((ROOT / f"models/yolov26{variant}/results.csv").open()))
-        assert len(rows) == 50
-        training[f"yolov26{variant}"] = float(rows[-1]["time"]) / 60
+    report_names = {"cpu": "model-inference-times.json", "gpu": "model-inference-times-gpu.json"}
+    saved = json.loads((ROOT / "models/comparisons" / report_names[device]).read_text())
+    latency_label = {"cpu": "Mean inference latency (ms/image)",
+                     "gpu": "Latência média de inferência (ms/imagem)"}
+    training = {f"yolov26{variant}": yolo_row("YOLO26", variant)["time_min"] for variant in "nsml"}
     for name, row in saved["models"].items():
         samples = row["samples_ms"]
         assert len(samples) == saved["samples_per_model"] == saved["images"] * saved["repeats"]
@@ -36,9 +36,9 @@ def generate(output_dir=None):
     charts = [
         ("tempo_treinamento_yolo26", list(training), list(training.values()),
          COLORS, "Training duration (min)"),
-        ("tempo_inferencia_cpu", list(NAMES),
+        (f"tempo_inferencia_{device}", list(NAMES),
          [saved["models"][name]["mean_ms"] for name in NAMES],
-         [COLORS[0]] * 4 + [COLORS[1]] * 2, "Mean inference latency (ms/image)"),
+         [COLORS[0]] * 4 + [COLORS[1]] * 2, latency_label[device]),
     ]
     for filename, names, values, colors, ylabel in charts:
         fig, ax = plt.subplots(figsize=(8, 4))
@@ -49,7 +49,9 @@ def generate(output_dir=None):
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.grid(axis="y", color="#D9DEE4", alpha=0.7, linewidth=0.7)
         ax.set_axisbelow(True)
-        ax.bar_label(rects, labels=[f"{v:.1f}" for v in values], padding=3, fontsize=9)
+        labels = [decimal(value, 2).replace(".", ",") if filename == "tempo_inferencia_gpu" else f"{value:.1f}"
+                  for value in values]
+        ax.bar_label(rects, labels=labels, padding=3, fontsize=9)
         for extension in ("png", "pdf"):
             fig.savefig(output_dir / f"{filename}.{extension}", dpi=300, bbox_inches="tight", pad_inches=0.12)
         plt.close(fig)
@@ -102,7 +104,9 @@ def plot_inference_times(saved, project_root):
 
 
 if __name__ == "__main__":
-    result = generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
+    result = generate(device=parser.parse_args().device)
     for name in NAMES:
         row = result["inference"]["models"][name]
         print(NAMES[name], *(f"{row[k]:.1f}" for k in ("mean_ms", "median_ms", "p95_ms")))

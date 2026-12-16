@@ -11,6 +11,8 @@ The notebooks are entry points for running experiments and inspecting results. R
 - `evaluation/qualitative/`: [detection examples](evaluation/qualitative/detection-examples.ipynb), including a fast image lottery independent of inference.
 - `video/`: [annotated video simulation](video/simulation-video-yolo.ipynb).
 
+Use the [Kaggle training guide](../scripts/kaggle/README.md) to prepare or submit reproducible GPU jobs for YOLO11, YOLO26, and RF-DETR.
+
 Each notebook locates the scientific project root from its working directory and adds `src/` to its import path. Open notebooks from the repository root or any nested notebook directory.
 
 The notebooks use English for instructions and chart labels. Run the relevant cells to populate their outputs. The evaluation notebooks can regenerate comparison charts from saved results.
@@ -21,7 +23,7 @@ See the [evaluation package guide](../src/evaluation/README.md) for module respo
 
 - `src/evaluation/paths.py`: shared paths; `UDM_PROJECT_ROOT` optionally selects a different scientific checkout.
 - `results.py`: reads preserved YOLO and RF-DETR training artifacts.
-- `checkpoint_validation.py`: fills missing historical per-class validation cache entries. Its old COCO entry is historical and is not the final five-class comparison.
+- `checkpoint_validation.py`: evaluates the current YOLO checkpoints and caches their per-class validation AP.
 - `coco_comparison.py`: common-taxonomy COCO/custom evaluation, with identical scoring/NMS protocol.
 - `external_inference.py`: measurements on the external image and rescue video; loading this module does not run inference.
 - `plotting/style.py`: shared Matplotlib styles, palettes, and figure formatting.
@@ -62,7 +64,7 @@ Other module commands follow the same pattern, for example `evaluation.external_
 
 ## Inputs, outputs and interpretation
 
-- `dataset/` and `models/` hold the scientific inputs; historical YOLO11 analysis also needs the preserved Git tags.
+- `dataset/` and `models/` hold the scientific inputs and the current Kaggle training logs. Published Git tags preserve the earlier YOLO experiments.
 - `models/comparisons/` holds recorded metrics, measurements, hashes and manifests. The JSON files preserve measured values and input hashes for later analysis.
 - COCO comparison uses `notebooks/generated/coco_common_5class/` and caches pretrained weights in `notebooks/generated/weights/`.
 - `static/images/qualitative/external-disaster.jpg` is the input image for qualitative evaluation and inference timing. The rescue video remains in `static/video/`.

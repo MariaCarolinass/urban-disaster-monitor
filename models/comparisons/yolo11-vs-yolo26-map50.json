@@ -1,41 +1,41 @@
 {
   "metric": "metrics/mAP50(B)",
-  "selection": "highest recorded validation mAP@0.5 in results.csv",
+  "selection": "highest recorded validation mAP@0.5 in the Kaggle training history",
   "models": {
     "yolov11": {
       "n": {
-        "map50": 0.86062,
-        "source": "yolo11-v1.0.0:models/yolov11n/results.csv"
+        "map50": 0.78,
+        "source": "models/yolov11n/results.csv"
       },
       "s": {
-        "map50": 0.87554,
-        "source": "yolo11-v1.0.0:models/yolov11s/results.csv"
+        "map50": 0.77629,
+        "source": "models/yolov11s/results.csv"
       },
       "m": {
-        "map50": 0.86423,
-        "source": "yolo11-v1.0.0:models/yolov11m/results.csv"
+        "map50": 0.67208,
+        "source": "models/yolov11m/results.csv"
       },
       "l": {
-        "map50": 0.86212,
-        "source": "yolo11-v1.0.0:models/yolov11l/results.csv"
+        "map50": 0.59815,
+        "source": "models/yolov11l/results.csv"
       }
     },
     "yolov26": {
       "n": {
-        "map50": 0.82672,
-        "source": "yolo26-v1.0.0:models/yolov26n/results.csv"
+        "map50": 0.83674,
+        "source": "models/yolov26n/results.csv"
       },
       "s": {
-        "map50": 0.86674,
-        "source": "yolo26-v1.0.0:models/yolov26s/results.csv"
+        "map50": 0.83747,
+        "source": "models/yolov26s/results.csv"
       },
       "m": {
-        "map50": 0.87736,
-        "source": "yolo26-v1.0.0:models/yolov26m/results.csv"
+        "map50": 0.81339,
+        "source": "models/yolov26m/results.csv"
       },
       "l": {
-        "map50": 0.89192,
-        "source": "yolo26-v1.0.0:models/yolov26l/results.csv"
+        "map50": 0.82802,
+        "source": "models/yolov26l/results.csv"
       }
     }
   }
