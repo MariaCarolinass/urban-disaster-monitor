@@ -16,7 +16,7 @@ Object detection for civilians, rescuers, and animals in flood images and videos
 
 <div align="center">
 
-<img src="static/images/qualitative/external-image-detections.png" alt="YOLOv26m predictions for people and dogs in a flooded area" width="720"/><br>
+<img src="static/images/qualitative/external-image-detections.png" alt="YOLOv26m detections in an external flood image" width="720"/><br>
 <sub>YOLOv26m predictions in a flood scene. Photo published by <a href="./static/images/README.md#sources">Jornal Gazeta Regional</a>.</sub>
 
 </div><br>
@@ -209,7 +209,7 @@ The project compares two complementary object-detection approaches:
 - **YOLOv26** (Ultralytics): a single-stage detector. The trained variants are YOLOv26n (nano), YOLOv26s (small), YOLOv26m (medium) and YOLOv26l (large).
 - **RF-DETR** (Roboflow): a Transformer-based detector. RF-DETR Nano and RF-DETR Medium were trained on the same dataset classes.
 
-The app downloads the selected model weights from Hugging Face on first use and caches them locally.
+The Gradio app uses six checkpoints from the Kaggle training runs. It verifies the SHA-256 of local copies and downloads the recorded version from Kaggle when needed.
 
 ### Training pipeline
 
@@ -220,7 +220,7 @@ The app downloads the selected model weights from Hugging Face on first use and 
 
 ### Training environment
 
-YOLOv26 was trained in Google Colab on an NVIDIA T4 GPU. RF-DETR Nano used MPS acceleration, and Medium used CUDA in Colab. Both RF-DETR runs were configured for 50 epochs and an effective batch size of 16 through gradient accumulation. Input resolutions were 384 px for Nano and 576 px for Medium.
+All ten variants were trained for 50 epochs on one NVIDIA T4 per run in Kaggle, with seed 0, batch size 4, and a nominal effective batch of 16. Input resolutions were 640 px for YOLO, 384 px for RF-DETR Nano, and 576 px for RF-DETR Medium. [Training records](./models/comparisons/kaggle-training-runs.json)
 
 This example starts YOLOv26 Nano training from the official pretrained weights.
 
@@ -232,7 +232,10 @@ model.train(
     data='dataset/data.yaml',
     epochs=50,
     imgsz=640,
-    batch=16,
+    batch=4,
+    nbs=16,
+    seed=0,
+    warmup_epochs=0,
     name='yolov26n'
 )
 ```
@@ -249,14 +252,14 @@ The main model comparisons use the **six-class validation split**. For each run,
 
 ### YOLOv11 and YOLOv26
 
-| Variant | YOLOv11 mAP@0.5 | YOLOv26 mAP@0.5 | YOLOv26 mAP@0.5:0.95 | YOLOv26 training time |
-| --- | ---: | ---: | ---: | ---: |
-| Nano | 0.8606 | 0.8267 | 0.4872 | 47.6 min |
-| Small | 0.8755 | 0.8667 | 0.5024 | 56.3 min |
-| Medium | 0.8642 | 0.8774 | 0.5154 | 108.4 min |
-| Large | 0.8621 | 0.8919 | 0.5247 | 133.1 min |
+| Variant | YOLOv11 mAP@0.5 | YOLOv26 mAP@0.5 | YOLOv26 mAP@0.5:0.95 | YOLOv11 time | YOLOv26 time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nano | 0.7800 | 0.8367 | 0.4848 | 39.6 min | 56.9 min |
+| Small | 0.7763 | 0.8375 | 0.4733 | 43.0 min | 58.5 min |
+| Medium | 0.6721 | 0.8134 | 0.4482 | 75.7 min | 85.7 min |
+| Large | 0.5981 | 0.8280 | 0.4585 | 97.1 min | 104.1 min |
 
-YOLOv11 leads at Nano and Small sizes. YOLOv26 leads at Medium and Large sizes, with **YOLOv26l** recording the highest mAP@0.5 among the YOLO runs.
+YOLOv26 recorded higher validation mAP@0.5 at each size. The highest YOLO mAP@0.5 was recorded by YOLOv26s.
 
 <div align="center">
 <img src="static/images/evaluation/yolo11-vs-yolo26-validation-map50.png" alt="Best validation mAP at IoU 0.5 by YOLOv11 and YOLOv26 variant" width="760"/>
@@ -264,7 +267,7 @@ YOLOv11 leads at Nano and Small sizes. YOLOv26 leads at Medium and Large sizes, 
 
 [YOLOv26 results by variant](./static/images/evaluation/yolo26-validation-map50.png) · [YOLOv11 validation curves](./static/images/evaluation/yolo11-validation-curves.png) · [YOLOv26 validation curves](./static/images/evaluation/yolo26-validation-curves.png)
 
-The per-class chart comes from evaluating the selected checkpoints on the 383 validation images. `dog` generally had the lowest AP@0.5.
+The per-class chart comes from evaluating the selected checkpoints on the 383 validation images.
 
 <div align="center">
 <img src="static/images/evaluation/yolo26-validation-ap50-by-class.png" alt="Validation AP at IoU 0.5 by class and YOLOv26 variant" width="850"/>
@@ -272,15 +275,15 @@ The per-class chart comes from evaluating the selected checkpoints on the 383 va
 
 ### RF-DETR and YOLOv26m
 
-The RF-DETR logs preserve validation metrics for epochs 40–49. The table uses the highest available mAP@0.5 for each variant. YOLOv26m is included for comparison.
+The RF-DETR logs contain validation metrics for all 50 epochs. Each row uses the epoch with the highest recorded mAP@0.5.
 
 | Model | Epoch | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| RF-DETR Nano | 40 | 0.9115 | 0.7787 | 0.8685 | 0.5182 |
-| RF-DETR Medium | 43 | 0.9159 | 0.8661 | **0.9197** | **0.5590** |
-| YOLOv26m | 35 | 0.8950 | 0.7924 | 0.8774 | 0.5154 |
+| RF-DETR Nano | 3 | 0.9109 | 0.8371 | 0.9049 | 0.5464 |
+| RF-DETR Medium | 3 | 0.9178 | 0.9041 | **0.9501** | **0.5937** |
+| YOLOv26m | 50 | 0.8331 | 0.7325 | 0.8134 | 0.4482 |
 
-RF-DETR Medium recorded the highest validation mAP@0.5 in the experiments. The two model families use different input resolutions and evaluation implementations, so these results describe the tested configurations. Within RF-DETR, the recorded F1 was 0.8366 for Nano and 0.8895 for Medium.
+RF-DETR Medium recorded the highest validation mAP@0.5 in the experiments. The two model families use different input resolutions and evaluation implementations, so these results describe the tested configurations. Within RF-DETR, the recorded F1 was 0.8713 for Nano and 0.9099 for Medium.
 
 <div align="center">
 <img src="static/images/evaluation/rfdetr-medium-vs-yolo26m-validation-map.png" alt="Validation mAP comparison between RF-DETR Medium and YOLOv26m" width="720"/>
@@ -290,14 +293,14 @@ RF-DETR Medium recorded the highest validation mAP@0.5 in the experiments. The t
 
 ### Custom YOLOv26m vs. COCO on the test split
 
-Both checkpoints were evaluated on the same **183 images and 702 annotations**. The five shared categories were `person`, `cat`, `dog`, `horse`, and `cow`. Civilian and rescuer annotations and predictions were combined into `person` before shared non-maximum suppression. Precision and recall are micro averages at confidence 0.25 and matching IoU 0.50.
+Both checkpoints were evaluated on Kaggle on the same **183 images and 702 annotations**. The five shared categories were `person`, `cat`, `dog`, `horse`, and `cow`. Civilian and rescuer annotations and predictions were combined into `person` before shared non-maximum suppression. Precision and recall are micro averages at confidence 0.25 and matching IoU 0.50.
 
 | Metric | Custom YOLOv26m | COCO-pretrained YOLOv26m |
 | --- | ---: | ---: |
-| Micro precision | **0.803** | 0.765 |
-| Micro recall | **0.808** | 0.718 |
-| mAP@0.5 | **0.884** | 0.791 |
-| mAP@0.5:0.95 | **0.542** | 0.413 |
+| Micro precision | 0.731 | **0.765** |
+| Micro recall | **0.759** | 0.718 |
+| mAP@0.5 | **0.814** | 0.791 |
+| mAP@0.5:0.95 | **0.447** | 0.413 |
 
 <div align="center">
 <img src="static/images/evaluation/coco-vs-custom-yolo26m-test.png" alt="Five-class test comparison of custom and COCO-pretrained YOLOv26m" width="820"/>
@@ -307,7 +310,7 @@ These results describe person and animal detection under the shared protocol. A 
 
 ### Training duration and CPU inference
 
-YOLOv26 training took **47.6–133.1 minutes** over 50 epochs. The saved RF-DETR logs contain no training duration. The CPU benchmark used ten validation images and three repeats per model after warmup. YOLOv26n had the lowest mean latency at **73.0 ms/image**, compared with **643.8 ms/image** for RF-DETR Medium. Measurements include preprocessing, network execution, and postprocessing. They exclude image and weight loading, warmup, and box drawing.
+YOLOv26 training took **56.9–104.1 minutes** across the four variants. RF-DETR Nano and Medium took **112.6 and 198.7 minutes**, respectively. The Kaggle CPU benchmark used 10 validation images and three repeats per model after warmup. YOLO26n had the lowest mean latency at **104.7 ms/image**, and RF-DETR Medium recorded **773.1 ms/image**. Measurements include preprocessing, prediction, and postprocessing. [Kaggle run](https://www.kaggle.com/code/mariacsoares/udm-inference-on-cpu/versions/2)
 
 <div align="center">
 <img src="static/images/evaluation/cpu-inference-latency.png" alt="Mean CPU inference latency for YOLOv26 and RF-DETR variants" width="820"/>
@@ -317,14 +320,14 @@ YOLOv26 training took **47.6–133.1 minutes** over 50 epochs. The saved RF-DETR
 
 ### Detection examples and rescue video
 
-The validation mosaics show the same four images before and after inference using YOLOv26m at confidence 0.70. The boxes show model predictions.
+The validation mosaics show the four images used in the thesis defense. On Kaggle, at an input resolution of 576 pixels and a confidence threshold of 0.60, RF-DETR Medium detected all 13 annotated objects in these images without extra boxes. Each match required the correct class and an IoU of at least 0.50.
 
 <div align="center">
 <img src="static/images/qualitative/validation-image-mosaic.png" alt="Four original validation images" width="410"/>
-<img src="static/images/qualitative/validation-detection-mosaic.png" alt="The same validation images with YOLOv26m predictions" width="410"/>
+<img src="static/images/qualitative/validation-detection-mosaic.png" alt="The same validation images with RF-DETR Medium predictions" width="410"/>
 </div>
 
-On an external flood image and a rescue video, YOLOv26m ran at confidence 0.25. The video had detections in **352 of 384 frames** on the first pass. Visual inspection found missed objects and rocks classified as animals. The examples have no ground-truth annotations, so the count describes how often the detector produced boxes.
+YOLOv26m processed the external flood image and rescue video on a Kaggle CPU at confidence 0.25. The video had detections in **326 of 384 frames** on the first pass. The count describes how often the detector produced boxes.
 
 <div align="center">
 <img src="static/images/qualitative/rescue-video-frame-240.png" alt="Rescue boat in the flooded area with YOLOv26m detections" width="320"/>
@@ -335,7 +338,7 @@ On an external flood image and a rescue video, YOLOv26m ran at confidence 0.25. 
 
 ## Conclusions and limitations
 
-RF-DETR Medium had the highest recorded validation mAP@0.5, while YOLOv26n had the shortest mean prediction time in the local CPU benchmark. The same validation split was used to select epochs and compare the model families. The split overlap, the mix of real and synthetic images, and the absence of repeated training runs limit how far these results generalize.
+RF-DETR Medium had the highest recorded validation mAP@0.5, while YOLOv26n had the shortest mean prediction time in the Kaggle CPU benchmark. The same validation split was used to select epochs and compare the model families. The split overlap, the mix of real and synthetic images, and the absence of repeated training runs limit how far these results generalize.
 
 ### Future work
 
@@ -349,7 +352,7 @@ The interface was built with **Gradio** to allow testing the trained models with
 
 ### Test online
 
-The application is available on **Hugging Face Spaces**. No installation required to try it:
+The application is available on **Hugging Face Spaces**. Visitors can try it without installing dependencies or signing in to Kaggle:
 
 **👉 [Open Urban Disaster Monitor](https://huggingface.co/spaces/carolinasoares/urban-disaster-monitor-v2)**
 
@@ -400,6 +403,8 @@ From the repository root, install the app dependencies and launch the interface.
 python -m pip install -r app/requirements.txt
 python app/app.py
 ```
+
+The checkout includes the four YOLOv26 weights used by the app. To run RF-DETR locally, use a verified local copy of the checkpoint or authenticate with a Kaggle account that can access the private training notebooks. Both families are available in the hosted demo. See the [app guide](./app/README.md#kaggle-checkpoints) for checkpoint locations and deployment settings.
 
 To run experiments, install the additional dependencies in the [notebook guide](./notebooks/README.md#local-setup).
 
