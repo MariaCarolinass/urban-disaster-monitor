@@ -1,0 +1,140 @@
+{
+  "cpu_kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-inference-on-cpu/versions/2",
+  "cpu_baseline": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "torch_num_threads": 4,
+    "torch_version": "2.11.0+cpu"
+  },
+  "models": {
+    "rfdetrmedium": {
+      "cpu": {
+        "mean_ms": 773.1371650666764,
+        "median_ms": 766.9669895000197,
+        "p95_ms": 821.8053334000044
+      },
+      "gpu": {
+        "mean_ms": 38.194689899997535,
+        "median_ms": 36.57827899999688,
+        "p95_ms": 48.803376549987824
+      },
+      "mean_cpu_to_gpu_ratio": 20.242006600680014
+    },
+    "rfdetrnano": {
+      "cpu": {
+        "mean_ms": 338.25804599999475,
+        "median_ms": 333.5765699999911,
+        "p95_ms": 359.2298468000876
+      },
+      "gpu": {
+        "mean_ms": 20.166562733333155,
+        "median_ms": 20.09250250000605,
+        "p95_ms": 22.13556539999786
+      },
+      "mean_cpu_to_gpu_ratio": 16.773212692358854
+    },
+    "yolov26n": {
+      "cpu": {
+        "mean_ms": 104.73314953330828,
+        "median_ms": 104.62653299987323,
+        "p95_ms": 108.02204640004902
+      },
+      "gpu": {
+        "mean_ms": 10.521882466669771,
+        "median_ms": 10.21194650000723,
+        "p95_ms": 12.258876250012912
+      },
+      "mean_cpu_to_gpu_ratio": 9.953841421919709
+    },
+    "yolov26l": {
+      "cpu": {
+        "mean_ms": 1082.329825500013,
+        "median_ms": 1081.7637899999681,
+        "p95_ms": 1101.5928605499653
+      },
+      "gpu": {
+        "mean_ms": 43.30370549999903,
+        "median_ms": 43.13284100000203,
+        "p95_ms": 44.679615050004884
+      },
+      "mean_cpu_to_gpu_ratio": 24.993930958172555
+    },
+    "yolov26m": {
+      "cpu": {
+        "mean_ms": 895.6091434999886,
+        "median_ms": 893.3584200000269,
+        "p95_ms": 913.1708476999847
+      },
+      "gpu": {
+        "mean_ms": 33.74712473333261,
+        "median_ms": 33.84573150000847,
+        "p95_ms": 35.709784850001824
+      },
+      "mean_cpu_to_gpu_ratio": 26.53882813949421
+    },
+    "yolov26s": {
+      "cpu": {
+        "mean_ms": 288.08180740001416,
+        "median_ms": 286.900429500065,
+        "p95_ms": 293.4741521000092
+      },
+      "gpu": {
+        "mean_ms": 14.850979566665501,
+        "median_ms": 14.482947499999455,
+        "p95_ms": 16.383506149985294
+      },
+      "mean_cpu_to_gpu_ratio": 19.398168727310242
+    }
+  },
+  "external": {
+    "image": {
+      "cpu": {
+        "mean_ms": 822.4849931999946,
+        "median_ms": 822.4514364999322,
+        "p95_ms": 833.9562836499795
+      },
+      "gpu": {
+        "mean_ms": 34.6119221333358,
+        "median_ms": 34.504474000002006,
+        "p95_ms": 36.76575879999859
+      },
+      "mean_cpu_to_gpu_ratio": 23.763054534548203
+    },
+    "video": {
+      "cpu": {
+        "mean_ms": 656.2554170720445,
+        "median_ms": 651.684143500006,
+        "p95_ms": 688.072087750038
+      },
+      "gpu": {
+        "mean_ms": 28.99757066753453,
+        "median_ms": 28.88224150001406,
+        "p95_ms": 31.111213249994307
+      },
+      "mean_cpu_to_gpu_ratio": 22.631392974128804
+    }
+  },
+  "execution_environment": "Kaggle Notebooks",
+  "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-inference-on-gpu/versions/1",
+  "measured_at_utc": "2026-12-09T00:10:50.766383+00:00",
+  "device": "cuda:0",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware": "x86_64",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.16",
+  "torch_version": "2.11.0+cu130",
+  "rfdetr_version": "1.11.2",
+  "ultralytics_version": "8.4.183",
+  "torch_num_threads": 4,
+  "dataset_verification": "benchmark image SHA-256",
+  "gpu_model": "Tesla T4",
+  "gpu_vram_bytes": 15636037632,
+  "cuda_version": "13.0",
+  "cuda_synchronized": true,
+  "precision": "FP32"
+}

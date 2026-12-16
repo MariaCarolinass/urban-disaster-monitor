@@ -1,0 +1,56 @@
+{
+  "model": "rfdetr-medium",
+  "epochs": 50,
+  "seed": 0,
+  "batch": 4,
+  "dataset": "mariacsoares/urban-disaster-object-detection-dataset",
+  "snapshot": {
+    "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+    "images": {
+      "train": 2674,
+      "valid": 383,
+      "test": 183
+    }
+  },
+  "source_sha256": "d97618bd3bf7858e548db10ec364df8d5f45646d072d2ef005d10d3f0d188403",
+  "run_name": "udm-rfdetr-medium-37b86bdc3da7",
+  "status": "completed",
+  "runtime": {
+    "gpu": "Tesla T4",
+    "vram_bytes": 15636037632,
+    "cuda": "13.0",
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "ultralytics": "8.4.183",
+      "rfdetr": "1.11.2",
+      "pytorch-lightning": "2.6.6"
+    }
+  },
+  "parameters": {
+    "epochs": 50,
+    "seed": 0,
+    "warmup_epochs": 0,
+    "dataset_dir": "/tmp/udm-h7_rbfj0/dataset",
+    "output_dir": "/kaggle/working/udm-rfdetr-medium-37b86bdc3da7",
+    "resolution": 576,
+    "batch_size": 4,
+    "grad_accum_steps": 4,
+    "num_workers": 2,
+    "device": "cuda:0",
+    "amp_dtype": "fp16",
+    "lr": 0.0001,
+    "early_stopping": false,
+    "run_test": false,
+    "best_model_metric": "map",
+    "eval_interval": 1,
+    "log_per_class_metrics": true,
+    "checkpoint_interval": 5,
+    "tensorboard": false
+  },
+  "training_seconds": 11923.88,
+  "checkpoint": "udm-rfdetr-medium-37b86bdc3da7/checkpoint_best_total.pth",
+  "checkpoint_sha256": "8c9eb5261e76cfd28665a343f5f7876ecc9e7142c967b7fcd6c3fd71a5648699",
+  "metrics": "udm-rfdetr-medium-37b86bdc3da7/metrics.csv"
+}

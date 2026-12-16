@@ -32,7 +32,7 @@ def load_image(image_path):
                 raise gr.Error("Image exceeds the 12 megapixel limit.")
             source.verify()
         with Image.open(image_path) as source:
-            return np.asarray(ImageOps.exif_transpose(source).convert("RGB"))
+            return np.array(ImageOps.exif_transpose(source).convert("RGB"))
     except gr.Error:
         raise
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError) as exc:

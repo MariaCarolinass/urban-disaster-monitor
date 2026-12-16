@@ -129,6 +129,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
 .venv
 env/
 venv/

@@ -1,4 +1,4 @@
-"""Paths, model repositories, colors, and upload limits."""
+"""Paths, colors, and upload limits."""
 
 import tempfile
 from pathlib import Path
@@ -19,19 +19,6 @@ MAX_VIDEO_PIXELS = MAX_VIDEO_LONG_SIDE * MAX_VIDEO_SHORT_SIDE
 MAX_VIDEO_FRAMES = 1800
 MAX_VIDEO_FPS = 60
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
-
-YOLO_MODEL_MAP = {
-    "yolov26n": "carolinasoares/yolov26n",
-    "yolov26s": "carolinasoares/yolov26s",
-    "yolov26m": "carolinasoares/yolov26m",
-    "yolov26l": "carolinasoares/yolov26l",
-}
-
-RFDETR_REPO_MAP = {
-    "nano": "carolinasoares/urban-disaster-rfdetrnano",
-    "medium": "carolinasoares/urban-disaster-rfdetrmedium",
-}
-RFDETR_CHECKPOINT_FILE = "checkpoint_best_total.pth"
 
 CLASS_COLORS = {
     "cat": (255, 0, 0),

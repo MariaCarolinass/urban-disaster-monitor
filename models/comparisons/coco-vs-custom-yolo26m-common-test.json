@@ -1,11 +1,11 @@
 {
   "protocol": "common five-class evaluation; max class-score merge before shared class-aware NMS",
-  "measured_at_utc": "2026-10-30T04:07:12.453273+00:00",
+  "measured_at_utc": "2026-12-08T18:49:18.846914+00:00",
   "ultralytics_version": "8.4.183",
-  "torch_version": "2.14.1+cu130",
-  "python_version": "3.12.3",
-  "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
-  "torch_num_threads": 8,
+  "torch_version": "2.11.0+cpu",
+  "python_version": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch_num_threads": 4,
   "class_names": {
     "0": "person",
     "1": "cat",
@@ -1334,8 +1334,8 @@
   },
   "models": {
     "coco_pretrained": {
-      "precision_macro_best_f1": 0.8113675535278441,
-      "recall_macro_best_f1": 0.7449495319851102,
+      "precision_macro_best_f1": 0.8113677460269774,
+      "recall_macro_best_f1": 0.7449495356756599,
       "map50": 0.7911727559255776,
       "map50_95": 0.4129477734172966,
       "ap50_per_class": {
@@ -1366,36 +1366,48 @@
       "checkpoint_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
     },
     "custom": {
-      "precision_macro_best_f1": 0.873423028419323,
-      "recall_macro_best_f1": 0.8297279470594716,
-      "map50": 0.8840504472774832,
-      "map50_95": 0.542156021388901,
+      "precision_macro_best_f1": 0.8292756023529522,
+      "recall_macro_best_f1": 0.7348707630774222,
+      "map50": 0.8144595636567498,
+      "map50_95": 0.44682780095315006,
       "ap50_per_class": {
-        "person": 0.8095186797101397,
-        "cat": 0.9728663073259516,
-        "dog": 0.9641193243346643,
-        "horse": 0.9691328679446615,
-        "cow": 0.7046150570719989
+        "person": 0.7843826643460514,
+        "cat": 0.8957859573056204,
+        "dog": 0.8581327447435269,
+        "horse": 0.9579729607132254,
+        "cow": 0.5760234911753251
       },
       "ap50_95_per_class": {
-        "person": 0.37938192680294114,
-        "cat": 0.636111078383701,
-        "dog": 0.6214484687278559,
-        "horse": 0.6920738920177738,
-        "cow": 0.3817647410122328
+        "person": 0.3618658744708298,
+        "cat": 0.4788222591854329,
+        "dog": 0.5093191218980772,
+        "horse": 0.6097096624602696,
+        "cow": 0.2744220867511408
       },
       "fixed_operating_point": {
         "confidence": 0.25,
         "matching_iou": 0.5,
         "aggregation": "micro",
-        "precision": 0.8031161473087819,
-        "recall": 0.8076923076923077,
-        "tp": 567,
-        "fp": 139,
-        "fn": 135
+        "precision": 0.7311385459533608,
+        "recall": 0.7592592592592593,
+        "tp": 533,
+        "fp": 196,
+        "fn": 169
       },
       "checkpoint": "models/yolov26m/weights/best.pt",
-      "checkpoint_sha256": "a60353bf39390e5f300a369320799dbe59696346cdc69cd5661866e225166854"
+      "checkpoint_sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca"
     }
-  }
+  },
+  "execution_environment": "Kaggle Notebooks",
+  "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-inference-on-cpu/versions/2",
+  "device": "cpu",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware": "x86_64",
+  "rfdetr_version": "1.11.2"
 }

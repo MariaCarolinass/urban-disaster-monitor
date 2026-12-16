@@ -1,0 +1,304 @@
+{
+  "model": "notebooks/generated/weights/rfdetrmedium.pth",
+  "model_sha256": "8c9eb5261e76cfd28665a343f5f7876ecc9e7142c967b7fcd6c3fd71a5648699",
+  "split": "valid",
+  "seed": null,
+  "sample_count": 4,
+  "preview_paths": [
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+    "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
+  ],
+  "sampled_paths": [
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+    "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
+  ],
+  "chosen_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "selection_cycle": 1,
+  "selection_history": [
+    "dataset/valid/images/imagem_002_1332_png.rf.d4003ca968cbd3a340ec952753cb2a96.jpg",
+    "dataset/valid/images/image_2d402afa0296407d953e3fb2a46167a7_png.rf.f1aea2fc84dcf5428764241fe5843d53.jpg",
+    "dataset/valid/images/image_38_1_png.rf.b31366f2b965712fa71892bb008e2fe6.jpg",
+    "dataset/valid/images/1019715_jpg.rf.58a43da4e0959d4e75f1eceb0d288bd0.jpg",
+    "dataset/valid/images/image_9b860f3a5eec4f3aa1d84429d27968bb_png.rf.e1a4c4bd68029fb7be0dd1d76a4352e7.jpg",
+    "dataset/valid/images/imagem_040_131_png.rf.6b5a5045559aa08b01efaa5eb9023a17.jpg",
+    "dataset/valid/images/imagem_065-copia-_png.rf.f9090ddd4de6f29214f5f811175c870d.jpg",
+    "dataset/valid/images/Gemini_Generated_Image_97ro3w97ro3w97ro_png.rf.d4f24aa0e28a8ee058128744d1ad8f5c.jpg",
+    "dataset/valid/images/image29_jpeg.rf.a2ed63e2d5234bfc7de2803aff1b4b70.jpg",
+    "dataset/valid/images/image_31e94f7652884a15a4d92ece0dac768f_png.rf.4f7a141c4138a9bcdf73ad33aceeb38a.jpg",
+    "dataset/valid/images/NDRF-safely-evacuates-51-residents-from-villages-affected-by-cloudburst-in-Himachal_V_jpg-442x260-4g_webp.rf.b4e53873671bd308a3311c1dd8e8f668.jpg",
+    "dataset/valid/images/image_4098f73306194f6695157341e899dd6e_png.rf.99656d514a129eac0d263fdf65b51557.jpg",
+    "dataset/valid/images/image_c50232f4405e47fa9824fedbdb111fc5_png.rf.5bd5062924188de748141bf4865a0d68.jpg",
+    "dataset/valid/images/imagem_012_1_png.rf.27667da9c4e2bee08cb848315fb4a1d2.jpg",
+    "dataset/valid/images/2675_jpg.rf.aca9642ee05662099645796cc4f1645e.jpg",
+    "dataset/valid/images/freepik__the-style-is-candid-image-photography-with-natural__62381_png.rf.ba3e4a35bf7117bbbc3237eb99e92399.jpg",
+    "dataset/valid/images/image_238866e2b4bc4605997d3b35f20a3f96_png.rf.10fe8b0d272c91c730f9e179a98645a0.jpg",
+    "dataset/valid/images/403916_114977_620_414_jpg_jpg.rf.bcc39a6ad69788cb8b1d005c24b10a75.jpg",
+    "dataset/valid/images/image_fa200738c1294c7f81e1111380645ed2_png.rf.e4ee984878081779472e1ace443f0a5f.jpg",
+    "dataset/valid/images/20220307SN22_kuala_lumpur_kl_floods_malaysia-JPG_jpg.rf.d36001c4054894212c14b50f7a9e7146.jpg",
+    "dataset/valid/images/images9_jpg.rf.ec8bf517d6f3232dd5868717cee62d12.jpg",
+    "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+    "dataset/valid/images/20220112-153408-news-220112-misspits-rescue-1_jpg.rf.9b305b285c4f9cafb73767aed24d7228.jpg",
+    "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+    "dataset/valid/images/1015_jpg.rf.a4250654e0a28ee00d40371659e62672.jpg",
+    "dataset/valid/images/dog-flood-preparedness-1_jpg.rf.5f71c257b72944a500940606c3253c50.jpg",
+    "dataset/valid/images/224_jpg.rf.d1de8a46523dfd047a903d4b975df585.jpg",
+    "dataset/valid/images/flood-india_jpg.rf.9511a1e8b24ffe17c6df0e6f68ab3717.jpg",
+    "dataset/valid/images/images219_jpg.rf.3ab03b31315d48ef2e81bb1a8967565f.jpg",
+    "dataset/valid/images/1164_jpg.rf.b09f67477353ee1a9e143b987d445a45.jpg",
+    "dataset/valid/images/animal-rescuers-savings-dogs-flood_jpg.rf.13a6dff94cccb47b279df58f29fd0b77.jpg",
+    "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+    "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg"
+  ],
+  "excluded_images": [
+    "imagem_012_1_png.rf.27667da9c4e2bee08cb848315fb4a1d2.jpg"
+  ],
+  "excluded_filename_prefixes": [
+    "gemini_",
+    "freepik",
+    "imagem_",
+    "image_",
+    "20250924_"
+  ],
+  "mosaic_confidence_threshold": 0.6,
+  "external_video_confidence_threshold": 0.25,
+  "selection": "the four images from the thesis defense mosaic in their original order",
+  "selected": [
+    {
+      "path": "dataset/valid/images/images6_jpg.rf.fae7936cff91fb15662b673be767f8fa.jpg",
+      "image_sha256": "b0c8db72841a88212d0256b5d7e194aec93b57a6da6e4b6c3c45b52786c6cd94",
+      "annotation_count": 2,
+      "matched_annotation_count": 2,
+      "matched_classes": [
+        "civilian",
+        "dog"
+      ],
+      "detections": [
+        {
+          "class": "dog",
+          "confidence": 0.8489446640014648,
+          "bbox_xyxy": [
+            365.9600524902344,
+            381.68939208984375,
+            471.4333801269531,
+            622.8789672851562
+          ],
+          "annotation_iou": 0.886
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.8446964025497437,
+          "bbox_xyxy": [
+            176.87509155273438,
+            3.752155303955078,
+            346.0783386230469,
+            586.4334716796875
+          ],
+          "annotation_iou": 0.892
+        }
+      ]
+    },
+    {
+      "path": "dataset/valid/images/3115_jpg.rf.1088b9ab4819da712d4bc2bdda2af612.jpg",
+      "image_sha256": "2fa1f83d4f0af42c719f96224c60b2036ba0bfe0739349f6d309769eec3bf167",
+      "annotation_count": 2,
+      "matched_annotation_count": 2,
+      "matched_classes": [
+        "civilian"
+      ],
+      "detections": [
+        {
+          "class": "civilian",
+          "confidence": 0.8720309138298035,
+          "bbox_xyxy": [
+            179.38568115234375,
+            284.12518310546875,
+            313.5081787109375,
+            574.1409912109375
+          ],
+          "annotation_iou": 0.762
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.8670562505722046,
+          "bbox_xyxy": [
+            271.05987548828125,
+            1.7162322998046875,
+            459.98480224609375,
+            579.1542358398438
+          ],
+          "annotation_iou": 0.886
+        }
+      ]
+    },
+    {
+      "path": "dataset/valid/images/AAA255_jpg.rf.10df8ab9ed95d4dc35abad4d4b0e1d05.jpg",
+      "image_sha256": "308ae38dc5779fe0f636c24ef9168f57b68f80fc18dc44f936e1ebf44edafdcd",
+      "annotation_count": 4,
+      "matched_annotation_count": 4,
+      "matched_classes": [
+        "civilian",
+        "rescuer"
+      ],
+      "detections": [
+        {
+          "class": "rescuer",
+          "confidence": 0.873399019241333,
+          "bbox_xyxy": [
+            36.18895721435547,
+            201.2877655029297,
+            257.94927978515625,
+            504.3223571777344
+          ],
+          "annotation_iou": 0.911
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8554952144622803,
+          "bbox_xyxy": [
+            360.1717529296875,
+            183.6612548828125,
+            564.314697265625,
+            483.8899230957031
+          ],
+          "annotation_iou": 0.938
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.7213675379753113,
+          "bbox_xyxy": [
+            385.26214599609375,
+            88.21160888671875,
+            408.1797790527344,
+            145.73489379882812
+          ],
+          "annotation_iou": 0.836
+        },
+        {
+          "class": "civilian",
+          "confidence": 0.6204107403755188,
+          "bbox_xyxy": [
+            243.8785400390625,
+            102.09225463867188,
+            262.935302734375,
+            149.37954711914062
+          ],
+          "annotation_iou": 0.807
+        }
+      ]
+    },
+    {
+      "path": "dataset/valid/images/images238_jpg.rf.efd6679e4f7e35dcf257eb3e6dd93b99.jpg",
+      "image_sha256": "4bb9208f193f5ce2a4938aa576a4554a27463649da4208f3acd7eeef04d2ca33",
+      "annotation_count": 5,
+      "matched_annotation_count": 5,
+      "matched_classes": [
+        "horse",
+        "rescuer"
+      ],
+      "detections": [
+        {
+          "class": "rescuer",
+          "confidence": 0.8983247876167297,
+          "bbox_xyxy": [
+            506.4422607421875,
+            149.492919921875,
+            639.1167602539062,
+            347.89947509765625
+          ],
+          "annotation_iou": 0.827
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8769739866256714,
+          "bbox_xyxy": [
+            40.31841278076172,
+            168.04119873046875,
+            233.7545623779297,
+            399.7498779296875
+          ],
+          "annotation_iou": 0.782
+        },
+        {
+          "class": "horse",
+          "confidence": 0.8585466146469116,
+          "bbox_xyxy": [
+            258.3690185546875,
+            131.27413940429688,
+            436.32098388671875,
+            372.3983459472656
+          ],
+          "annotation_iou": 0.786
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8524287343025208,
+          "bbox_xyxy": [
+            406.7413330078125,
+            234.94094848632812,
+            552.8952026367188,
+            414.8642578125
+          ],
+          "annotation_iou": 0.842
+        },
+        {
+          "class": "rescuer",
+          "confidence": 0.8454137444496155,
+          "bbox_xyxy": [
+            0.1833486557006836,
+            151.3982696533203,
+            64.69251251220703,
+            355.3477783203125
+          ],
+          "annotation_iou": 0.831
+        }
+      ]
+    }
+  ],
+  "mosaic_model": "RF-DETR Medium",
+  "mosaic_library": "RF-DETR 1.11.2",
+  "mosaic_device": "cuda:0",
+  "mosaic_input_size": 576,
+  "external_video_model": "models/yolov26m/weights/best.pt",
+  "external_video_model_sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca",
+  "annotation_matching": {
+    "class_must_match": true,
+    "min_iou": 0.5,
+    "one_to_one": true,
+    "annotations": 13,
+    "matched_annotations": 13,
+    "unmatched_predictions": 0
+  },
+  "execution_environment": "Kaggle Notebooks",
+  "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-quality-on-gpu/versions/1",
+  "measured_at_utc": "2026-12-09T00:21:01.987153+00:00",
+  "device": "cuda:0",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware": "x86_64",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.16",
+  "torch_version": "2.11.0+cu130",
+  "rfdetr_version": "1.11.2",
+  "ultralytics_version": "8.4.183",
+  "torch_num_threads": 4,
+  "dataset_verification": "evaluation input SHA-256",
+  "gpu_model": "Tesla T4",
+  "gpu_vram_bytes": 15636037632,
+  "cuda_version": "13.0",
+  "cuda_synchronized": true,
+  "precision": "FP32"
+}

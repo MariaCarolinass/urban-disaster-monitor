@@ -1,6 +1,7 @@
 {
-  "protocol": "Ultralytics val; validation split; imgsz=640. YOLO26 per-class values reused from yolov26-per-class-map50.json; YOLO11 and COCO comparisons reevaluated with batch=16 on CPU.",
+  "protocol": "Ultralytics final validation of best.pt in Kaggle training (native PR-curve legends)",
   "ultralytics_version": "8.4.183",
+  "metric_precision_decimals": 3,
   "dataset_images": 383,
   "class_order": [
     "cat",
@@ -10,19 +11,17 @@
     "horse",
     "rescuer"
   ],
-  "coco_class_ids": [
-    0,
-    15,
-    16,
-    17,
-    19
-  ],
   "models": {
-    "yolo11n": {
-      "precision": 0.8712132723624872,
-      "recall": 0.7661057990423105,
-      "map50": 0.86118436978506,
-      "map50_95": 0.4942575250596984,
+    "yolo11l": {
+      "ap50": [
+        0.61,
+        0.639,
+        0.543,
+        0.364,
+        0.824,
+        0.581
+      ],
+      "map50": 0.593,
       "classes": [
         0,
         1,
@@ -31,94 +30,22 @@
         4,
         5
       ],
-      "ap50": [
-        0.8712878357088522,
-        0.818207604889289,
-        0.8927212288337468,
-        0.8107509876328725,
-        0.9399183286617211,
-        0.8342202329838777
-      ],
-      "weights": "yolo11-v1.0.0:models/yolov11n/weights/best.pt",
+      "weights": "models/yolov11l/weights/best.pt",
+      "checkpoint_sha256": "dc69a821b7769792d9cffd38e61aab195c7708e238ae11afc0f7c225e35d34b7",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "7ee9002a9a18ebc81492ebb691649218a1d924124f6cd1d0e80c562db02eb5e2"
-    },
-    "yolo26n": {
-      "ap50": [
-        0.8708382136933052,
-        0.8438584706434278,
-        0.8848704665575841,
-        0.7228270378859409,
-        0.9291785594697498,
-        0.9060816934215139
-      ],
-      "classes": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "map50": 0.8596090736119203,
-      "weights": "models/yolov26n/weights/best.pt",
-      "data": "dataset/data.yaml",
-      "checkpoint_sha256": "271e27caa26fa683455129b469dd0654b2ef408fb14d6cadf49b2410f4b0e1ce",
-      "source": "models/comparisons/yolov26-per-class-map50.json"
-    },
-    "yolo11s": {
-      "precision": 0.8828431697590419,
-      "recall": 0.7943352558682175,
-      "map50": 0.8653913915295596,
-      "map50_95": 0.5132790875919365,
-      "classes": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "ap50": [
-        0.8746562895364137,
-        0.8213391182183638,
-        0.8949886446466412,
-        0.7724922724760943,
-        0.9258018979959106,
-        0.9030701263039339
-      ],
-      "weights": "yolo11-v1.0.0:models/yolov11s/weights/best.pt",
-      "data": "dataset/data.yaml",
-      "checkpoint_sha256": "e6dca432450474b16e9f36dddf0400d7336bf5d065e945c77a2bc76e0cb16d00"
-    },
-    "yolo26s": {
-      "ap50": [
-        0.9057089047002994,
-        0.8471422388187104,
-        0.9027858649226846,
-        0.8299952368486381,
-        0.934393721545195,
-        0.9070980920351687
-      ],
-      "classes": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "map50": 0.8878540098117828,
-      "weights": "models/yolov26s/weights/best.pt",
-      "data": "dataset/data.yaml",
-      "checkpoint_sha256": "9e5fd922a83c3f1d559b34edf19b68fa9932423a33fe776f992ad71c75b23707",
-      "source": "models/comparisons/yolov26-per-class-map50.json"
+      "source": "models/yolov11l/BoxPR_curve.png",
+      "source_sha256": "728627e23e915f6e8718e937d9f37f34c0b3392616bc0564d0bfe287002c45db"
     },
     "yolo11m": {
-      "precision": 0.8739290580978306,
-      "recall": 0.772200021973603,
-      "map50": 0.8552428564631235,
-      "map50_95": 0.5024704118497223,
+      "ap50": [
+        0.705,
+        0.681,
+        0.68,
+        0.437,
+        0.854,
+        0.67
+      ],
+      "map50": 0.671,
       "classes": [
         0,
         1,
@@ -127,27 +54,22 @@
         4,
         5
       ],
-      "ap50": [
-        0.8734395361576668,
-        0.7989979152559403,
-        0.8798660120463786,
-        0.7627934213880891,
-        0.9303517510185043,
-        0.8860085029121616
-      ],
-      "weights": "yolo11-v1.0.0:models/yolov11m/weights/best.pt",
+      "weights": "models/yolov11m/weights/best.pt",
+      "checkpoint_sha256": "805a4378b9bf60de3122bdd74f1900b92d96a5f30711a1359c1e16d8c3965f33",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "a6f51d2cc3084d07e93d100410c4943125884c42badafb424688499f1b40df01"
+      "source": "models/yolov11m/BoxPR_curve.png",
+      "source_sha256": "ddea098ff79fd7d1407832ad6f65efe5ec738e485bd39c560f2780dc39db2d7f"
     },
-    "yolo26m": {
+    "yolo11n": {
       "ap50": [
-        0.9387974288919755,
-        0.8552014862399779,
-        0.9107321858476617,
-        0.7914063205132853,
-        0.938484267485043,
-        0.903084172812926
+        0.806,
+        0.777,
+        0.781,
+        0.606,
+        0.899,
+        0.809
       ],
+      "map50": 0.78,
       "classes": [
         0,
         1,
@@ -156,17 +78,22 @@
         4,
         5
       ],
-      "map50": 0.8896176436318116,
-      "weights": "models/yolov26m/weights/best.pt",
+      "weights": "models/yolov11n/weights/best.pt",
+      "checkpoint_sha256": "3146b225d6242ca60e6a74cd14456d3d3b107c044f0c68aa37e5f054d1937eab",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "a60353bf39390e5f300a369320799dbe59696346cdc69cd5661866e225166854",
-      "source": "models/comparisons/yolov26-per-class-map50.json"
+      "source": "models/yolov11n/BoxPR_curve.png",
+      "source_sha256": "81e21224209cef41c8834ea5e764201a21d4b327ad21adf64d349277bc89ba56"
     },
-    "yolo11l": {
-      "precision": 0.8852233492382577,
-      "recall": 0.7790950425404647,
-      "map50": 0.8557491100502336,
-      "map50_95": 0.5037768290306366,
+    "yolo11s": {
+      "ap50": [
+        0.776,
+        0.78,
+        0.819,
+        0.574,
+        0.907,
+        0.788
+      ],
+      "map50": 0.774,
       "classes": [
         0,
         1,
@@ -175,27 +102,22 @@
         4,
         5
       ],
-      "ap50": [
-        0.9047849371489776,
-        0.825233015509848,
-        0.8681488687645043,
-        0.7187769762778133,
-        0.9300087372051614,
-        0.887542125395097
-      ],
-      "weights": "yolo11-v1.0.0:models/yolov11l/weights/best.pt",
+      "weights": "models/yolov11s/weights/best.pt",
+      "checkpoint_sha256": "d08773b18776f6ee83874256f261e329a347aca600c4f15e438daff2d9892899",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "e590e2b486623e3e018f92f5ad3d9d7a54df82385d80ce30a06e917a0624c819"
+      "source": "models/yolov11s/BoxPR_curve.png",
+      "source_sha256": "4071e1d8f112af4603cdfc96276be5c06e59aba28b37a68e21c013ca2737acc8"
     },
     "yolo26l": {
       "ap50": [
-        0.9326563970502385,
-        0.8665311513871243,
-        0.9125666430266485,
-        0.8378607866714796,
-        0.9455917149919002,
-        0.9240021064694441
+        0.845,
+        0.806,
+        0.851,
+        0.661,
+        0.925,
+        0.83
       ],
+      "map50": 0.82,
       "classes": [
         0,
         1,
@@ -204,17 +126,22 @@
         4,
         5
       ],
-      "map50": 0.9032014665994725,
       "weights": "models/yolov26l/weights/best.pt",
+      "checkpoint_sha256": "48b33904d0204c7b4bd34f317113799baa82a9f703093ff96300802d97b468a9",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "1925b46d9ab5c642f6c8cac9ac09832ae0946dbdfa388ca59ea698c1986f798d",
-      "source": "models/comparisons/yolov26-per-class-map50.json"
+      "source": "models/yolov26l/BoxPR_curve.png",
+      "source_sha256": "142af9891396d74afe69788d38ae515f2d01e57d1f5de8e026ebc4708788e6a8"
     },
-    "custom_yolo26m": {
-      "precision": 0.8946305345239253,
-      "recall": 0.8172219298339197,
-      "map50": 0.8896176436318116,
-      "map50_95": 0.5368137733130146,
+    "yolo26m": {
+      "ap50": [
+        0.826,
+        0.785,
+        0.875,
+        0.661,
+        0.908,
+        0.829
+      ],
+      "map50": 0.814,
       "classes": [
         0,
         1,
@@ -222,41 +149,60 @@
         3,
         4,
         5
-      ],
-      "ap50": [
-        0.9387974288919755,
-        0.8552014862399779,
-        0.9107321858476617,
-        0.7914063205132853,
-        0.938484267485043,
-        0.903084172812926
       ],
       "weights": "models/yolov26m/weights/best.pt",
+      "checkpoint_sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca",
       "data": "dataset/data.yaml",
-      "checkpoint_sha256": "a60353bf39390e5f300a369320799dbe59696346cdc69cd5661866e225166854"
+      "source": "models/yolov26m/BoxPR_curve.png",
+      "source_sha256": "1cfa3b414561252025f024b79b17c33aebd457e17004dcbebe381db4ecaa78ba"
     },
-    "coco_pretrained": {
-      "precision": 0.8628250155551962,
-      "recall": 0.7343469293908799,
-      "map50": 0.8153733862149644,
-      "map50_95": 0.40660522283308187,
+    "yolo26n": {
+      "ap50": [
+        0.878,
+        0.81,
+        0.854,
+        0.688,
+        0.916,
+        0.854
+      ],
+      "map50": 0.834,
       "classes": [
         0,
-        15,
-        16,
-        17,
-        19
+        1,
+        2,
+        3,
+        4,
+        5
       ],
+      "weights": "models/yolov26n/weights/best.pt",
+      "checkpoint_sha256": "fd61a4d4f656acc5c38acf4babd766d445009010ef0405b2ffc9918b49572610",
+      "data": "dataset/data.yaml",
+      "source": "models/yolov26n/BoxPR_curve.png",
+      "source_sha256": "0a75282c5f08bcb80b53f965290fa23a1967bd29c0d5e9d64865769c26dd5a1a"
+    },
+    "yolo26s": {
       "ap50": [
-        0.8027405675064004,
-        0.800202065905052,
-        0.7326926648461274,
-        0.9065429393335769,
-        0.834688693483665
+        0.872,
+        0.819,
+        0.834,
+        0.69,
+        0.918,
+        0.878
       ],
-      "weights": "notebooks/generated/weights/yolo26m.pt",
-      "data": "notebooks/generated/dataset_filtered/data_filtered.yaml",
-      "checkpoint_sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+      "map50": 0.835,
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "weights": "models/yolov26s/weights/best.pt",
+      "checkpoint_sha256": "b1edcb9a5c2dfac6f3aafbedcb9b353db17742cbaac9ce74a98dd62c5dcd7c09",
+      "data": "dataset/data.yaml",
+      "source": "models/yolov26s/BoxPR_curve.png",
+      "source_sha256": "95196f8bda2941fc35b55e56d49c83ec787a137d0f167c55e1178f2aec04bc04"
     }
   }
 }

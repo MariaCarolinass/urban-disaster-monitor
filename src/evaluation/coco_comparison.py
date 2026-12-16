@@ -152,7 +152,7 @@ def prepare_dataset(split="val", limit=None):
             "images": manifest, "smoke_test": limit is not None}
 
 
-def run(split="val", device="cpu", batch=8, limit=None):
+def run(split="val", device="cpu", batch=8, limit=None, threads=8, output=None, figures_dir=None):
     for checkpoint in (PRETRAINED, CUSTOM):
         if not checkpoint.is_file():
             raise FileNotFoundError(f"Supply the checkpoint locally before evaluation: {checkpoint}")
@@ -162,7 +162,7 @@ def run(split="val", device="cpu", batch=8, limit=None):
     for key in ("scale", "backbone", "head", "reg_max", "channels"):
         if configs[0].get(key) != configs[1].get(key):
             raise ValueError(f"Different model architectures: {key}")
-    torch.set_num_threads(8)
+    torch.set_num_threads(threads)
     data_path, manifest = prepare_dataset(split, limit)
     args = dict(data=str(data_path), split=split, imgsz=640, batch=batch, device=device,
                 workers=0, conf=0.001, iou=0.7, max_det=300, rect=False, nms=True,
@@ -205,12 +205,15 @@ def run(split="val", device="cpu", batch=8, limit=None):
                "parameters": {k: v for k, v in args.items() if k not in {"project", "data"}},
                "dataset": manifest, "models": results}
     # Smoke results have their own name and cannot replace a complete comparison.
-    output = RESULT.with_name(f"coco-vs-custom-yolo26m-common-{split}" + ("-smoke.json" if limit else ".json"))
+    if output is not None and limit is not None:
+        raise ValueError("Use the dedicated report path for smoke runs")
+    output = (Path(output) if output is not None else
+              RESULT.with_name(f"coco-vs-custom-yolo26m-common-{split}" + ("-smoke.json" if limit else ".json")))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2) + "\n")
     print("Saved:", output, flush=True)
     if limit is None:
-        plot_comparison(payload)
+        plot_comparison(payload, output_dir=figures_dir, filename=output.stem)
     return payload
 
 

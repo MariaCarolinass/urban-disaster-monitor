@@ -1,0 +1,54 @@
+{
+  "yolov11l": {
+    "checkpoint_epoch": 49,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov11m": {
+    "checkpoint_epoch": 48,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov11n": {
+    "checkpoint_epoch": 50,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov11s": {
+    "checkpoint_epoch": 46,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov26l": {
+    "checkpoint_epoch": 44,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov26m": {
+    "checkpoint_epoch": 50,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov26n": {
+    "checkpoint_epoch": 50,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "yolov26s": {
+    "checkpoint_epoch": 49,
+    "checkpoint_type": "best.pt",
+    "evidence": "checkpoint train_metrics matched to results.csv"
+  },
+  "rfdetrmedium": {
+    "checkpoint_epoch": 11,
+    "checkpoint_type": "checkpoint_best_total.pth",
+    "source": "ema",
+    "evidence": "Lightning processed epoch counter converted to zero-based index"
+  },
+  "rfdetrnano": {
+    "checkpoint_epoch": 8,
+    "checkpoint_type": "checkpoint_best_total.pth",
+    "source": "ema",
+    "evidence": "Lightning processed epoch counter converted to zero-based index"
+  }
+}

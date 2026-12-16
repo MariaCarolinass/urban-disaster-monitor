@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "snapshot": {
+    "sha256": "59047a1adf2914dc92eb67f6ddf4f1a179c1d134622bee6364f1b4319aab8ceb",
+    "images": {
+      "train": 2674,
+      "valid": 383,
+      "test": 183
+    }
+  },
+  "execution_environment": "Kaggle Notebooks",
+  "kaggle_url": "https://www.kaggle.com/code/mariacsoares/udm-inference-on-gpu/versions/1",
+  "measured_at_utc": "2026-12-09T00:10:50.766383+00:00",
+  "device": "cuda:0",
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hardware": "x86_64",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "python_version": "3.13.16",
+  "torch_version": "2.11.0+cu130",
+  "rfdetr_version": "1.11.2",
+  "ultralytics_version": "8.4.183",
+  "torch_num_threads": 4,
+  "dataset_verification": "benchmark image SHA-256",
+  "gpu_model": "Tesla T4",
+  "gpu_vram_bytes": 15636037632,
+  "cuda_version": "13.0",
+  "cuda_synchronized": true,
+  "precision": "FP32"
+}
