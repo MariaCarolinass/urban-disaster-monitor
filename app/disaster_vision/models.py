@@ -5,11 +5,14 @@ import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from functools import lru_cache
+from http.client import HTTPException
 from pathlib import Path
+from urllib.request import urlopen
 
 import gradio as gr
 from ultralytics import YOLO
@@ -87,10 +90,21 @@ def get_model_path(model_variant):
 
     MODEL_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=MODEL_CACHE_DIR) as directory:
-        _download_checkpoint(model_variant, checkpoint, output, directory)
         downloaded = Path(directory) / output
+        try:
+            _download_checkpoint(model_variant, checkpoint, output, directory)
+        except gr.Error:
+            mirror = checkpoint.get("mirror")
+            if mirror is None:
+                raise
+            downloaded.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                with urlopen(mirror, timeout=30) as response, downloaded.open("wb") as file:
+                    shutil.copyfileobj(response, file)
+            except (OSError, HTTPException):
+                raise gr.Error(f"Could not download {model_variant} from Kaggle or its GitHub mirror.") from None
         if not _matches_checkpoint(downloaded, sha256):
-            raise gr.Error(f"Kaggle did not return the expected checkpoint for {model_variant}.")
+            raise gr.Error(f"The downloaded checkpoint for {model_variant} did not match its recorded SHA-256.")
         downloaded.replace(cached)
 
     return str(cached)

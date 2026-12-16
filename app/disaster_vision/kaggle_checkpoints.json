@@ -19,24 +19,28 @@
     "kernel": "mariacsoares/udm-yolo26l-yolo26n-9027fa8380d5/1",
     "output": "udm-yolo26n-7c304499f15c/weights/best.pt",
     "sha256": "fd61a4d4f656acc5c38acf4babd766d445009010ef0405b2ffc9918b49572610",
-    "local_path": "models/yolov26n/weights/best.pt"
+    "local_path": "models/yolov26n/weights/best.pt",
+    "mirror": "https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/fa009ccd65a3ab2f2e7f8b66415b07463fd3550a/models/yolov26n/weights/best.pt"
   },
   "yolov26l": {
     "kernel": "mariacsoares/udm-yolo26l-yolo26n-9027fa8380d5/1",
     "output": "udm-yolo26l-09112e074a79/weights/best.pt",
     "sha256": "48b33904d0204c7b4bd34f317113799baa82a9f703093ff96300802d97b468a9",
-    "local_path": "models/yolov26l/weights/best.pt"
+    "local_path": "models/yolov26l/weights/best.pt",
+    "mirror": "https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/fa009ccd65a3ab2f2e7f8b66415b07463fd3550a/models/yolov26l/weights/best.pt"
   },
   "yolov26m": {
     "kernel": "mariacsoares/udm-yolo26m-yolo26s-373b4ffc8fc1/1",
     "output": "udm-yolo26m-f1a87649a720/weights/best.pt",
     "sha256": "2ca8e7c10798226226e24a5ed6cfdd70837fc859e847fb9712ca1617a16b16ca",
-    "local_path": "models/yolov26m/weights/best.pt"
+    "local_path": "models/yolov26m/weights/best.pt",
+    "mirror": "https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/fa009ccd65a3ab2f2e7f8b66415b07463fd3550a/models/yolov26m/weights/best.pt"
   },
   "yolov26s": {
     "kernel": "mariacsoares/udm-yolo26m-yolo26s-373b4ffc8fc1/1",
     "output": "udm-yolo26s-0d178cad8528/weights/best.pt",
     "sha256": "b1edcb9a5c2dfac6f3aafbedcb9b353db17742cbaac9ce74a98dd62c5dcd7c09",
-    "local_path": "models/yolov26s/weights/best.pt"
+    "local_path": "models/yolov26s/weights/best.pt",
+    "mirror": "https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/fa009ccd65a3ab2f2e7f8b66415b07463fd3550a/models/yolov26s/weights/best.pt"
   }
 }

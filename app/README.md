@@ -29,4 +29,4 @@ For local downloads, run `kaggle auth login` with an account that can access the
 
 The GitHub Actions workflow syncs the `app/` directory to the public Hugging Face Space when changes to the app reach `main`. It uses the `HF_TOKEN` secret configured in GitHub Actions. [Deployment workflow](https://github.com/MariaCarolinass/urban-disaster-monitor/blob/main/.github/workflows/update_space.yml)
 
-Set `KAGGLE_API_TOKEN` under **Settings → Variables and secrets** in the Space, using an account with access to the private training notebooks. The Space uses this secret to download the checkpoints. Visitors can run inference without a Kaggle account.
+Set `KAGGLE_API_TOKEN` under **Settings → Variables and secrets** in the Space, using an account with access to the private training notebooks. If Kaggle access fails, the app can retrieve the four YOLOv26 checkpoints from their versioned GitHub copies and verify the same SHA-256 hashes. The hosted RF-DETR variants require access to Kaggle. Visitors can run inference without a Kaggle account.
