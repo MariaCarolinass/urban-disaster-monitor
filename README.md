@@ -37,6 +37,7 @@ Object detection for civilians, rescuers, and animals in flood images and videos
 │   │   ├── performance/
 │   │   └── qualitative/
 │   └── video/
+├── scripts/kaggle/          # Kaggle training and evaluation jobs
 ├── src/
 │   └── evaluation/          # Reusable evaluation and plotting code
 └── static/
@@ -49,7 +50,7 @@ Object detection for civilians, rescuers, and animals in flood images and videos
     └── video/
 ```
 
-See the [notebook guide](./notebooks/README.md) for setup and the [evaluation guide](./src/evaluation/README.md) to reproduce the charts.
+Use the [notebook guide](./notebooks/README.md) to set up the local environment, the [Kaggle guide](./scripts/kaggle/README.md) to run training and evaluation jobs, and the [evaluation guide](./src/evaluation/README.md) to reproduce the charts.
 
 ## Table of Contents
 

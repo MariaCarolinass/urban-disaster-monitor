@@ -37,6 +37,7 @@ Detecção de civis, socorristas e animais em imagens e vídeos de inundações 
 │   │   ├── performance/
 │   │   └── qualitative/
 │   └── video/
+├── scripts/kaggle/          # Treinamento e avaliação no Kaggle
 ├── src/
 │   └── evaluation/          # Código de avaliação e geração de gráficos
 └── static/
@@ -49,7 +50,7 @@ Detecção de civis, socorristas e animais em imagens e vídeos de inundações 
     └── video/
 ```
 
-Consulte o [guia dos notebooks](./notebooks/README.md) para configurar o ambiente e o [guia de avaliação](./src/evaluation/README.md) para reproduzir os gráficos.
+Consulte o [guia dos notebooks](./notebooks/README.md) para configurar o ambiente local, o [guia do Kaggle](./scripts/kaggle/README.md) para executar os treinamentos e avaliações e o [guia de avaliação](./src/evaluation/README.md) para reproduzir os gráficos.
 
 ## Sumário
 
